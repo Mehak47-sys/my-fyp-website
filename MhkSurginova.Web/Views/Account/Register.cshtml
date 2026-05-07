@@ -1,0 +1,41 @@
+@model RegisterInputModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<section class="shell section-block">
+    <div class="split-layout">
+        <div class="form-card">
+            <h1 class="section-title">Create Customer Account</h1>
+            <p class="section-copy">Register once to save checkout details, track orders, and submit product reviews.</p>
+            <form method="post" class="stack">
+                <div asp-validation-summary="ModelOnly" class="muted"></div>
+                <div class="field">
+                    <label asp-for="FullName"></label>
+                    <input asp-for="FullName" />
+                </div>
+                <div class="field">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" />
+                </div>
+                <div class="field-grid">
+                    <div class="field">
+                        <label asp-for="Password"></label>
+                        <input asp-for="Password" />
+                    </div>
+                    <div class="field">
+                        <label asp-for="ConfirmPassword"></label>
+                        <input asp-for="ConfirmPassword" />
+                    </div>
+                </div>
+                <button class="button button--primary" type="submit">Create Account</button>
+            </form>
+        </div>
+
+        <aside class="card stack">
+            <h3>Already registered?</h3>
+            <p class="muted">Login to continue checkout, view orders, and track fulfillment.</p>
+            <a class="button button--ghost" href="/Account/Login">Go to Login</a>
+        </aside>
+    </div>
+</section>

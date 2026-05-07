@@ -1,0 +1,36 @@
+@model ReturnsViewModel
+@{
+    ViewData["Title"] = "Returns";
+}
+
+@await Html.PartialAsync("_AdminMetrics", Model.Metrics)
+
+<section class="section-block table-card">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Order</th>
+                <th>Tracking</th>
+                <th>Status</th>
+                <th>Reason</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Returns)
+            {
+                <tr>
+                    <td>@item.OrderNumber</td>
+                    <td>@item.TrackingNumber</td>
+                    <td>@item.Status</td>
+                    <td>@item.Reason</td>
+                    <td>
+                        <form method="post" action="/admin/returns/@item.Id/resolve">
+                            <button class="button button--primary button--compact" type="submit">Resolve</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>

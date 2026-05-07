@@ -1,0 +1,163 @@
+@model LoginInputModel
+@{
+    ViewData["Title"] = "Login";
+    ViewData["PageClass"] = "auth-page";
+    var isAdminLogin = Context.Request.Path.Value?.StartsWith("/admin", StringComparison.OrdinalIgnoreCase) == true;
+    var titleWords = isAdminLogin
+        ? new[] { "Admin", "Access" }
+        : new[] { "Welcome", "Back" };
+}
+
+<section class="auth-shell shell section-block">
+    <div class="auth-card reveal" data-depth-target>
+        <div class="auth-card__panel auth-card__panel--brand">
+            <div class="auth-orbit" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="auth-brand-copy">
+                <span class="chip chip--primary">@(isAdminLogin ? "Protected Admin" : "Unified Access")</span>
+                <h1 class="auth-title" aria-label="@(isAdminLogin ? "Admin Access" : "Welcome Back")">
+                    @for (var index = 0; index < titleWords.Length; index++)
+                    {
+                        <span style="--word-index:@index">@titleWords[index]</span>
+                    }
+                </h1>
+                <p>
+                    @(isAdminLogin
+                        ? "Sign in to manage products, orders, inventory, analytics, and operational alerts."
+                        : "Enter any customer ID and password to continue with ordering, tracking, and reviews.")
+                </p>
+            </div>
+            <div class="auth-switch-card" data-depth-target>
+                <strong>@(isAdminLogin ? "Storefront stays connected" : "Need an account?")</strong>
+                <span>
+                    @(isAdminLogin
+                        ? "Admin access uses the same live database and protected MVC flow."
+                        : "Customer login opens instantly for checkout, order history, and tracking.")
+                </span>
+                <a class="button button--ghost button--compact magnetic-link" href="@(isAdminLogin ? "/" : "/Account/Register")" data-depth-target>
+                    @(isAdminLogin ? "Back to Store" : "Sign Up")
+                </a>
+            </div>
+        </div>
+
+        <div class="auth-card__panel auth-card__panel--form">
+            <div class="auth-form-head">
+                <p class="eyebrow">@(isAdminLogin ? "Admin Login" : "Account Login")</p>
+                <h2>Sign in</h2>
+                <p>@(isAdminLogin ? "Enter your admin credentials to continue." : "Enter any customer ID and password to continue.")</p>
+            </div>
+
+            <form method="post" class="auth-form stack" data-login-validation novalidate>
+                <input asp-for="ReturnUrl" type="hidden" />
+                <div asp-validation-summary="ModelOnly" class="auth-validation"></div>
+
+                <div class="auth-field">
+                    <label asp-for="Email"></label>
+                    <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+                    <input asp-for="Email" autocomplete="username" placeholder="customer@example.com or customer-id" data-login-email />
+                </div>
+                <span asp-validation-for="Email" class="auth-field-validation" data-login-email-message></span>
+
+                <div class="auth-field">
+                    <label asp-for="Password"></label>
+                    <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+                    <input asp-for="Password" autocomplete="current-password" placeholder="Password" data-login-password />
+                    <button class="auth-password-toggle" type="button" aria-label="Show password" aria-pressed="false" data-password-toggle>
+                        <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+                    </button>
+                </div>
+                <span asp-validation-for="Password" class="auth-field-validation" data-login-password-message></span>
+
+                <div class="auth-row">
+                    <label class="auth-check">
+                        <input asp-for="RememberMe" />
+                        <span>Remember me</span>
+                    </label>
+                    <a href="/Home/Support">Need help?</a>
+                </div>
+
+                <button class="button button--primary button--full magnetic-link auth-submit" type="submit" data-depth-target>
+                    <span>Login</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script>
+        (function () {
+            const form = document.querySelector("[data-login-validation]");
+            if (!form) {
+                return;
+            }
+
+            const emailInput = form.querySelector("[data-login-email]");
+            const passwordInput = form.querySelector("[data-login-password]");
+            const emailMessage = form.querySelector("[data-login-email-message]");
+            const passwordMessage = form.querySelector("[data-login-password-message]");
+            const passwordToggle = form.querySelector("[data-password-toggle]");
+
+            function setMessage(input, messageElement, message) {
+                if (!input || !messageElement) {
+                    return;
+                }
+
+                messageElement.textContent = message;
+                messageElement.classList.toggle("field-validation-error", Boolean(message));
+                messageElement.classList.toggle("field-validation-valid", !message);
+                input.setAttribute("aria-invalid", message ? "true" : "false");
+            }
+
+            function validateEmail() {
+                const value = emailInput.value.trim();
+                let message = "";
+
+                if (!value) {
+                    message = "Email or ID is required.";
+                }
+
+                setMessage(emailInput, emailMessage, message);
+                return !message;
+            }
+
+            function validatePassword() {
+                const value = passwordInput.value;
+                let message = "";
+
+                if (!value) {
+                    message = "Password is required.";
+                }
+
+                setMessage(passwordInput, passwordMessage, message);
+                return !message;
+            }
+
+            emailInput?.addEventListener("input", validateEmail);
+            passwordInput?.addEventListener("input", validatePassword);
+
+            passwordToggle?.addEventListener("click", function () {
+                const isPassword = passwordInput.type === "password";
+                passwordInput.type = isPassword ? "text" : "password";
+                passwordToggle.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+                passwordToggle.setAttribute("aria-pressed", isPassword ? "true" : "false");
+                passwordToggle.querySelector(".material-symbols-outlined").textContent = isPassword ? "visibility_off" : "visibility";
+            });
+
+            form.addEventListener("submit", function (event) {
+                const isEmailValid = validateEmail();
+                const isPasswordValid = validatePassword();
+
+                if (!isEmailValid || !isPasswordValid) {
+                    event.preventDefault();
+                }
+            });
+        })();
+    </script>
+}

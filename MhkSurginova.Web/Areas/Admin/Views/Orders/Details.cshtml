@@ -1,0 +1,72 @@
+@model AdminOrderDetailsViewModel
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<section class="editor-layout">
+    <div class="stack">
+        <div class="table-card">
+            <h2>@Model.Order.OrderNumber</h2>
+            <p class="muted">@Model.Order.CustomerName • @Model.Order.TrackingNumber</p>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Quantity</th>
+                        <th>Unit Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.UnitPrice.ToString("C0")</td>
+                            <td>@item.LineTotal.ToString("C0")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="timeline-card">
+            <h2>Timeline</h2>
+            <ul class="timeline">
+                @foreach (var timeline in Model.Timeline)
+                {
+                    <li>
+                        <strong>@timeline.Title</strong>
+                        <p>@timeline.Description</p>
+                        <span class="muted">@timeline.Timestamp.ToLocalTime().ToString("dd MMM yyyy hh:mm tt")</span>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <h2>Update Status</h2>
+        <form method="post" action="/admin/orders/status" class="stack">
+            <input asp-for="UpdateStatus.OrderId" type="hidden" />
+            <div class="field">
+                <label asp-for="UpdateStatus.Status"></label>
+                <input asp-for="UpdateStatus.Status" />
+            </div>
+            <div class="field">
+                <label asp-for="UpdateStatus.ShipmentStatus"></label>
+                <input asp-for="UpdateStatus.ShipmentStatus" />
+            </div>
+            <div class="field">
+                <label asp-for="UpdateStatus.TimelineTitle"></label>
+                <input asp-for="UpdateStatus.TimelineTitle" />
+            </div>
+            <div class="field">
+                <label asp-for="UpdateStatus.TimelineDescription"></label>
+                <textarea asp-for="UpdateStatus.TimelineDescription"></textarea>
+            </div>
+            <button class="button button--primary" type="submit">Save Status</button>
+        </form>
+    </div>
+</section>

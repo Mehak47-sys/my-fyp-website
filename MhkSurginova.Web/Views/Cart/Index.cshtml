@@ -1,0 +1,78 @@
+@model CartPageViewModel
+@{
+    ViewData["Title"] = "Cart";
+    const string whatsappNumber = "923000000000";
+    var whatsappMessage = System.Net.WebUtility.UrlEncode("Hello MHK Surginova, I need help with my cart/order.");
+    var whatsappUrl = $"https://wa.me/{whatsappNumber}?text={whatsappMessage}";
+    var invariantCulture = System.Globalization.CultureInfo.InvariantCulture;
+}
+
+<section class="shell section-block cart-page">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Cart</p>
+            <h1 class="section-title">Review selected surgical products.</h1>
+        </div>
+        <a class="button button--ghost button--compact" href="/Products">Continue Shopping</a>
+    </div>
+</section>
+
+<section class="shell section-block">
+    <div class="split-layout cart-page__layout">
+        <div class="cart-panel">
+            @if (Model.Items.Count == 0)
+            {
+                <div class="empty-state cart-empty">
+                    <h2>Your cart is empty.</h2>
+                    <p class="muted">Browse products and add instruments to prepare your order.</p>
+                    <a class="button button--primary" href="/Products">Browse Products</a>
+                </div>
+            }
+            else
+            {
+                <div class="cart-list">
+                    @foreach (var item in Model.Items)
+                    {
+                        <article class="cart-item">
+                            <div class="cart-item__image">
+                                <img src="@ResolveImageUrl(item.ImageUrl)" alt="@item.Name" />
+                            </div>
+                            <div class="cart-item__body">
+                                <span class="chip chip--primary">@item.CategoryName</span>
+                                <h2>@item.Name</h2>
+                                <p class="muted">SKU: @item.Sku</p>
+                                <form method="post" action="/Cart/Update" class="cart-item__quantity">
+                                    <input type="hidden" name="productId" value="@item.ProductId" />
+                                    <label>
+                                        <span>Qty</span>
+                                        <input type="number" name="quantity" min="0" max="@(Math.Max(item.StockQuantity, 1))" value="@item.Quantity" />
+                                    </label>
+                                    <button class="button button--ghost button--compact" type="submit">Update</button>
+                                </form>
+                            </div>
+                            <div class="cart-item__totals">
+                                <span><span data-price-usd="@item.UnitPrice.ToString(invariantCulture)">@item.UnitPrice.ToString("C0")</span> each</span>
+                                <strong data-price-usd="@item.LineTotal.ToString(invariantCulture)">@item.LineTotal.ToString("C0")</strong>
+                                <form method="post" action="/Cart/Remove/@item.ProductId">
+                                    <button class="button button--danger button--compact" type="submit">Remove</button>
+                                </form>
+                            </div>
+                        </article>
+                    }
+                </div>
+            }
+        </div>
+
+        <aside class="cart-summary sticky-card">
+            <h2>Order Summary</h2>
+            <div class="summary-row"><span>Subtotal</span><strong data-price-usd="@Model.Summary.Subtotal.ToString(invariantCulture)">@Model.Summary.Subtotal.ToString("C0")</strong></div>
+            <div class="summary-row"><span>Shipping</span><strong data-price-usd="@Model.Summary.Shipping.ToString(invariantCulture)">@Model.Summary.Shipping.ToString("C0")</strong></div>
+            <div class="summary-row"><span>Tax</span><strong data-price-usd="@Model.Summary.Tax.ToString(invariantCulture)">@Model.Summary.Tax.ToString("C0")</strong></div>
+            <div class="summary-row"><span>Discount</span><strong data-price-usd="@Model.Summary.Discount.ToString(invariantCulture)">@Model.Summary.Discount.ToString("C0")</strong></div>
+            <div class="summary-row"><span>Total</span><strong data-price-usd="@Model.Summary.Total.ToString(invariantCulture)">@Model.Summary.Total.ToString("C0")</strong></div>
+            <a class="whatsapp-button" href="@whatsappUrl" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
+            <a class="button button--primary button--full" href="/Checkout">Proceed to Checkout</a>
+            <a class="button button--ghost button--full" href="/Products">Continue Shopping</a>
+        </aside>
+    </div>
+</section>

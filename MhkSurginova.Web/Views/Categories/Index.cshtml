@@ -1,0 +1,62 @@
+@model CategoriesIndexViewModel
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<section class="shell section-block category-video-hero">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Categories</p>
+            <h1 class="section-title">Surgical specialties organized from the original exports.</h1>
+        </div>
+    </div>
+    <p class="section-copy">Each category page now uses one dynamic MVC route instead of disconnected static copies, while keeping the existing medical visual language intact.</p>
+    <div class="categories-hero-video" aria-label="Categories hero video">
+        <video data-lazy-src="/assets/cinematic/categories-hero-video.mp4" muted loop playsinline preload="metadata"></video>
+    </div>
+</section>
+
+<section class="shell section-block">
+    @* === CATEGORY_LIST === *@
+    <div class="category-grid">
+        @foreach (var category in Model.Categories)
+        {
+                <article class="card card--image">
+                <div class="card__image">
+                    @{ 
+                        var raw = category.ImageUrl ?? string.Empty;
+                        var parts = raw.Split('|', StringSplitOptions.RemoveEmptyEntries);
+                        string? imagePart = null;
+                        string? videoPart = null;
+                        foreach (var p in parts)
+                        {
+                            var lp = p.Trim();
+                            if (lp.EndsWith(".mp4", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".webm", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".ogg", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".m4v", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".mov", StringComparison.OrdinalIgnoreCase))
+                            {
+                                videoPart = lp;
+                            }
+                            else
+                            {
+                                imagePart = lp;
+                            }
+                        }
+
+                        if (!string.IsNullOrWhiteSpace(imagePart))
+                        {
+                            <img src="@ResolveImageUrl(imagePart)" alt="@category.Name" />
+                        }
+                    }
+                </div>
+                <div class="card__body stack">
+                    <span class="chip chip--primary">@category.Name</span>
+                    <h3>@category.Headline</h3>
+                    <p>@category.Summary</p>
+                    <div class="card__meta">
+                        <span class="muted">@category.ProductCount products</span>
+                        <a class="button button--primary button--compact" href="/Categories/@category.RouteKey">Browse</a>
+                    </div>
+                </div>
+            </article>
+        }
+    </div>
+</section>

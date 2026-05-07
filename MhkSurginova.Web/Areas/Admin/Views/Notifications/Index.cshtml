@@ -1,0 +1,50 @@
+@model AdminNotificationsViewModel
+@{
+    ViewData["Title"] = "Notifications";
+}
+
+@await Html.PartialAsync("_AdminMetrics", Model.Metrics)
+
+<section class="section-block table-card">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>Message</th>
+                <th>Created</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var notification in Model.Notifications)
+            {
+                <tr>
+                    <td>@notification.Type</td>
+                    <td>
+                        <strong>@notification.Title</strong>
+                        <div class="muted">@notification.Message</div>
+                    </td>
+                    <td>@notification.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy hh:mm tt")</td>
+                    <td>
+                        <div class="stack stack--sm">
+                            <form method="post" action="/admin/notifications/@notification.Id/read">
+                                <button class="button button--ghost button--compact" type="submit">Mark Read</button>
+                            </form>
+                            @if (notification.ReviewId.HasValue)
+                            {
+                                <form method="post" action="/admin/notifications/reviews/@notification.ReviewId">
+                                    <input type="hidden" name="status" value="Approved" />
+                                    <button class="button button--primary button--compact" type="submit">Approve Review</button>
+                                </form>
+                                <form method="post" action="/admin/notifications/reviews/@notification.ReviewId">
+                                    <input type="hidden" name="status" value="Rejected" />
+                                    <button class="button button--danger button--compact" type="submit">Reject Review</button>
+                                </form>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>

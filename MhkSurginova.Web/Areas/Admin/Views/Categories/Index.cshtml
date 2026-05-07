@@ -1,0 +1,146 @@
+@model CategoriesViewModel
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<section class="editor-layout categories-admin-layout">
+    <div class="table-card categories-table-card">
+        <table class="data-table categories-table">
+            <thead>
+                <tr>
+                    <th class="categories-table__image">Image</th>
+                    <th class="categories-table__name">Name</th>
+                    <th class="categories-table__route">Route Key</th>
+                    <th class="categories-table__count">Products</th>
+                    <th class="categories-table__actions"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var category in Model.Categories)
+                {
+                    <tr>
+                        <td>
+                                <div class="admin-table-image">
+                                    @{
+                                        var raw = category.ImageUrl ?? string.Empty;
+                                        var parts = raw.Split('|', StringSplitOptions.RemoveEmptyEntries);
+                                        string? imagePart = null;
+                                        string? videoPart = null;
+                                        foreach (var p in parts)
+                                        {
+                                            var lp = p.Trim();
+                                            if (lp.EndsWith(".mp4", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".webm", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".ogg", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".m4v", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".mov", StringComparison.OrdinalIgnoreCase))
+                                            {
+                                                videoPart = lp;
+                                            }
+                                            else
+                                            {
+                                                imagePart = lp;
+                                            }
+                                        }
+
+                                        if (!string.IsNullOrWhiteSpace(imagePart))
+                                        {
+                                            <img src="@ResolveImageUrl(imagePart)" alt="@category.Name" />
+                                        }
+                                        else if (!string.IsNullOrWhiteSpace(videoPart))
+                                        {
+                                            <video src="@ResolveImageUrl(videoPart)" muted playsinline loop style="max-width:100px;max-height:60px;object-fit:cover;"></video>
+                                        }
+                                    }
+                                </div>
+                            </td>
+                        <td class="categories-table__name">@category.Name</td>
+                        <td class="categories-table__route">@category.RouteKey</td>
+                        <td class="categories-table__count">@category.ProductCount</td>
+                        <td class="categories-table__actions">
+                            <div class="inline-actions">
+                                <a class="button button--ghost button--compact" href="/admin/categories?editId=@category.Id">Edit</a>
+                                <form method="post" action="/admin/categories/delete/@category.Id">
+                                    <button class="button button--danger button--compact" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="form-card">
+        <form method="post" class="stack" enctype="multipart/form-data">
+            <input asp-for="Editor.Id" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="muted"></div>
+            <div class="field-grid">
+                <div class="field">
+                    <label asp-for="Editor.Name"></label>
+                    <input asp-for="Editor.Name" />
+                </div>
+                <div class="field">
+                    <label asp-for="Editor.RouteKey"></label>
+                    <input asp-for="Editor.RouteKey" />
+                </div>
+            </div>
+            <div class="field">
+                <label asp-for="Editor.Headline"></label>
+                <input asp-for="Editor.Headline" />
+            </div>
+            <div class="field">
+                <label asp-for="Editor.Summary"></label>
+                <textarea asp-for="Editor.Summary"></textarea>
+            </div>
+            <div class="field">
+                <label asp-for="Editor.HeroDescription"></label>
+                <textarea asp-for="Editor.HeroDescription"></textarea>
+            </div>
+            <div class="field-grid">
+                <div class="field">
+                    <label>Current Media</label>
+                    <div class="admin-image-preview">
+                        @{
+                            var raw = Model.Editor.ImageUrl ?? string.Empty;
+                            var parts = raw.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+                            var videoParts = parts.Where(part => part.EndsWith(".mp4", StringComparison.OrdinalIgnoreCase) || part.EndsWith(".webm", StringComparison.OrdinalIgnoreCase) || part.EndsWith(".ogg", StringComparison.OrdinalIgnoreCase) || part.EndsWith(".m4v", StringComparison.OrdinalIgnoreCase) || part.EndsWith(".mov", StringComparison.OrdinalIgnoreCase)).ToArray();
+                            var imageParts = parts.Except(videoParts, StringComparer.OrdinalIgnoreCase).ToArray();
+
+                            foreach (var videoPart in videoParts)
+                            {
+                                <video src="@ResolveImageUrl(videoPart)" controls muted playsinline style="max-width:100%;height:auto;"></video>
+                            }
+
+                            foreach (var imagePart in imageParts)
+                            {
+                                <img src="@ResolveImageUrl(imagePart)" alt="Current image" />
+                            }
+                        }
+                    </div>
+                    <input type="hidden" asp-for="Editor.ImageUrl" />
+                    <input type="hidden" asp-for="Editor.VideoUrl" />
+
+                    <label asp-for="Editor.ImageFiles">Upload Images</label>
+                    <input asp-for="Editor.ImageFiles" type="file" accept="image/*" multiple />
+
+                    <label asp-for="Editor.VideoFile"></label>
+                    <input asp-for="Editor.VideoFile" type="file" accept="video/*" />
+                </div>
+                <div class="field">
+                    <label asp-for="Editor.AccentIcon"></label>
+                    <input asp-for="Editor.AccentIcon" />
+                </div>
+            </div>
+            <div class="field-grid">
+                <div class="field">
+                    <label asp-for="Editor.DisplayOrder"></label>
+                    <input asp-for="Editor.DisplayOrder" />
+                </div>
+                <div class="field">
+                    <label>
+                        <input asp-for="Editor.Featured" />
+                        Featured category
+                    </label>
+                </div>
+            </div>
+            <button class="button button--primary" type="submit">Save Category</button>
+        </form>
+    </div>
+</section>

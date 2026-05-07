@@ -1,0 +1,31 @@
+@model OrderConfirmationViewModel
+@{
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<section class="shell section-block">
+    <div class="hero">
+        <div class="hero__grid">
+            <div class="stack stack--lg">
+                <p class="eyebrow">Order Placed</p>
+                <h1 class="hero__title">Order @Model.OrderNumber confirmed.</h1>
+                <p class="hero__copy">Thank you, @Model.CustomerName. Your order is now saved in the database, the admin team has been notified, and tracking is ready through your account dashboard.</p>
+                <div class="chip-row">
+                    <span class="chip chip--success">Tracking: @Model.TrackingNumber</span>
+                    <span class="chip chip--primary">Customer notifications sent</span>
+                </div>
+                <div class="hero__actions">
+                    <a class="button button--primary" href="/Account/Orders">My Orders</a>
+                    <a class="button button--ghost" href="/Order/Tracking?trackingNumber=@Model.TrackingNumber&checkoutComplete=true">Track Order</a>
+                </div>
+            </div>
+            <div class="hero-panel stack">
+                <span class="mini-label">@Model.PaymentInstructions.Title</span>
+                <strong>@Model.PaymentInstructions.BankName</strong>
+                <p class="content-copy">@Model.PaymentInstructions.AccountTitle</p>
+                <p class="content-copy">@Model.PaymentInstructions.AccountNumber</p>
+                <p class="content-copy">@Model.PaymentInstructions.OrderConfirmationNote</p>
+            </div>
+        </div>
+    </div>
+</section>

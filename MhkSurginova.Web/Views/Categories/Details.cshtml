@@ -1,0 +1,207 @@
+@model CategoryPageViewModel
+@{
+    ViewData["Title"] = Model.Category.Name;
+    ViewData["SeoPageKey"] = $"Category_{Model.Category.RouteKey}";
+    var usCulture = new System.Globalization.CultureInfo("en-US");
+    var invariantCulture = System.Globalization.CultureInfo.InvariantCulture;
+}
+
+<section class="shell section-block">
+    <div class="hero">
+        <div class="hero__grid">
+            <div class="stack stack--lg">
+                <p class="eyebrow">@Model.Category.Name</p>
+                <h1 class="hero__title">@Model.Category.Headline</h1>
+                <p class="hero__copy">@Model.Category.Summary</p>
+                <div class="chip-row">
+                    <span class="chip chip--primary">@Model.Products.Count products</span>
+                    @foreach (var highlight in Model.Highlights.Take(2))
+                    {
+                        <span class="chip chip--success">@highlight.Label: @highlight.Value</span>
+                    }
+                </div>
+            </div>
+            <div class="hero-image category-hero-media">
+                @{ 
+                    var rawCat = Model.Category.ImageUrl ?? string.Empty;
+                    var partsCat = rawCat.Split('|', StringSplitOptions.RemoveEmptyEntries);
+                    string? imagePartCat = null;
+                    string? videoPartCat = null;
+                    foreach (var p in partsCat)
+                    {
+                        var lp = p.Trim();
+                        if (lp.EndsWith(".mp4", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".webm", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".ogg", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".m4v", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".mov", StringComparison.OrdinalIgnoreCase))
+                        {
+                            videoPartCat = lp;
+                        }
+                        else
+                        {
+                            imagePartCat = lp;
+                        }
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(videoPartCat))
+                    {
+                        if (!string.IsNullOrWhiteSpace(imagePartCat))
+                        {
+                            <video data-lazy-src="@ResolveImageUrl(videoPartCat)" poster="@ResolveImageUrl(imagePartCat)" muted loop playsinline preload="metadata"></video>
+                        }
+                        else
+                        {
+                            <video data-lazy-src="@ResolveImageUrl(videoPartCat)" muted loop playsinline preload="metadata"></video>
+                        }
+                    }
+                    else if (!string.IsNullOrWhiteSpace(imagePartCat))
+                    {
+                        <img src="@ResolveImageUrl(imagePartCat)" alt="@Model.Category.Name" />
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="shell section-block">
+    @* === CATEGORY_FILTER_START === *@
+    <div class="form-card">
+        <div class="section-header">
+            <div>
+                <p class="eyebrow">Browse This Category</p>
+                <h2>Filter this specialty from the main catalog.</h2>
+            </div>
+        </div>
+        <div class="inline-actions">
+            <a class="button button--primary button--compact" href="/Products?Category=@Model.Category.RouteKey">All @Model.Category.Name Products</a>
+            <a class="button button--ghost button--compact" href="/Products?Category=@Model.Category.RouteKey&Sort=stock">In Stock First</a>
+            <a class="button button--ghost button--compact" href="/Products?Category=@Model.Category.RouteKey&Sort=price-asc">Lowest Price</a>
+        </div>
+    </div>
+    @* === CATEGORY_FILTER_END === *@
+</section>
+
+<section class="shell section-block">
+    @* === CATEGORY_PRODUCTS === *@
+    @* === PRODUCT_CARD_START === *@
+    <div class="product-grid">
+        @foreach (var product in Model.Products)
+        {
+            <article class="card card--image">
+                @* === PRODUCT_IMAGE === *@
+                <div class="card__image">
+                    <a class="product-card-link" href="/Products/@product.Slug" aria-label="Open @product.Name details" data-product-details-link>
+                        @{ 
+                            var raw = string.Join('|', new[] { product.ImageUrl, product.VideoUrl }
+                                .Where(item => !string.IsNullOrWhiteSpace(item)));
+                            var parts = raw.Split('|', StringSplitOptions.RemoveEmptyEntries);
+                            string? imagePart = null;
+                            string? videoPart = null;
+                            foreach (var p in parts)
+                            {
+                                var lp = p.Trim();
+                                if (lp.EndsWith(".mp4", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".webm", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".ogg", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".m4v", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".mov", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    videoPart = lp;
+                                }
+                                else
+                                {
+                                    imagePart = lp;
+                                }
+                            }
+
+                            if (!string.IsNullOrWhiteSpace(imagePart))
+                            {
+                                <img src="@ResolveImageUrl(imagePart)" alt="@product.Name" />
+                            }
+                        }
+                    </a>
+                </div>
+                <div class="card__body stack">
+                    @* === PRODUCT_CATEGORY === *@
+                    <span class="chip chip--accent">@product.CategoryName</span>
+                    @* === PRODUCT_NAME === *@
+                    <h3>
+                        <a href="/Products/@product.Slug" data-product-details-link>@ShortProductTitle(product.Name)</a>
+                    </h3>
+                    <div class="visually-hidden" aria-hidden="true">
+                        <span>@product.Name</span>
+                        <span>@product.Summary</span>
+                    </div>
+                    @* === PRODUCT_PRICE === *@
+                    <div class="product-meta">
+                        <span class="product-price" data-price-usd="@product.Price.ToString(invariantCulture)">@product.Price.ToString("C2", usCulture)</span>
+                    </div>
+                    <div class="card-actions">
+                        @if (product.StockQuantity > 0)
+                        {
+                            <form asp-controller="Cart" asp-action="Add" asp-route-id="@product.Id" method="post" data-cart-add-form>
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="returnUrl" value="/Cart" />
+                                <button class="btn cart-btn" type="submit" data-cart-add-button>Add to Cart</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <button class="btn cart-btn" type="button" disabled>Add to Cart</button>
+                        }
+                    </div>
+                </div>
+            </article>
+        }
+    </div>
+    @* === PRODUCT_CARD_END === *@
+</section>
+
+<section class="shell section-block">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">More Specialties</p>
+            <h2>Continue browsing related categories.</h2>
+        </div>
+    </div>
+
+    <div class="category-grid">
+        @foreach (var sibling in Model.SiblingCategories.Where(category => category.RouteKey != Model.Category.RouteKey))
+        {
+            <a class="card" href="/Categories/@sibling.RouteKey">
+                <span class="chip chip--primary">@sibling.Name</span>
+                <h3>@sibling.Headline</h3>
+                <p>@sibling.Summary</p>
+            </a>
+        }
+    </div>
+</section>
+
+@functions {
+    private static readonly HashSet<string> ProductCardTitleIgnoredWords = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "with", "and", "for", "of", "in", "the",
+        "orthopedic", "surgical", "surgery", "dental", "veterinary", "medical",
+        "stainless", "steel", "premium", "professional", "reusable"
+    };
+
+    private static string ShortProductTitle(string? productName)
+    {
+        if (string.IsNullOrWhiteSpace(productName))
+        {
+            return "Product";
+        }
+
+        var words = new List<string>();
+        var matches = System.Text.RegularExpressions.Regex.Matches(productName, @"[\p{L}\p{N}]+(?:[-/][\p{L}\p{N}]+)*");
+        foreach (System.Text.RegularExpressions.Match match in matches)
+        {
+            var word = match.Value.Trim();
+            if (!string.IsNullOrWhiteSpace(word) && !ProductCardTitleIgnoredWords.Contains(word))
+            {
+                words.Add(word);
+            }
+        }
+
+        if (words.Count == 0)
+        {
+            words.AddRange(productName.Split(' ', StringSplitOptions.RemoveEmptyEntries));
+        }
+
+        return string.Join(' ', words.Take(3));
+    }
+}

@@ -1,0 +1,329 @@
+@model HomeIndexViewModel
+@{
+    ViewData["Title"] = "Home";
+    ViewData["PageClass"] = "public-home";
+    var heroProduct = Model.FeaturedProducts.FirstOrDefault();
+    var leadCategory = Model.Categories.FirstOrDefault();
+    var featuredProducts = Model.FeaturedProducts.Take(5).ToArray();
+    var usCulture = new System.Globalization.CultureInfo("en-US");
+    var invariantCulture = System.Globalization.CultureInfo.InvariantCulture;
+}
+
+<div class="cinematic-background home-video-background" aria-hidden="true">
+    <div class="cinematic-fallback"></div>
+    <div class="cinematic-video-stack" data-cinematic-stack data-parallax-layer="0.3">
+        <video class="cinematic-video" data-cinematic-video="hero" data-lazy-src="/assets/cinematic/hero-surgical-instruments.mp4" muted loop playsinline></video>
+    </div>
+    <div class="cinematic-glass-system" data-cinematic-glass data-parallax-layer="0.6">
+        <div class="cinematic-glass-layer cinematic-glass-blur"></div>
+        <div class="cinematic-glass-layer cinematic-glass-gradient"></div>
+        <div class="cinematic-glass-layer cinematic-glass-shine"></div>
+        <div class="cinematic-glass-layer cinematic-glass-noise"></div>
+    </div>
+</div>
+
+<div class="stitch-home">
+    @* === HERO_SLIDER_START === *@
+    <section class="stitch-hero shell section-block" data-cinematic-hero data-parallax-layer="1">
+        <div class="stitch-hero__light" aria-hidden="true" data-parallax-layer="1.2"></div>
+        <div class="stitch-hero__grid">
+            <div class="stitch-hero__copy reveal" data-depth-target>
+                <p class="eyebrow">Precision &bull; Performance &bull; Trust</p>
+                <h1 class="stitch-hero__title">Engineered for Accuracy.<br />Trusted in Every Procedure.</h1>
+                <p class="stitch-hero__text">
+                    I have two warehouses one is located in pakistan and the otherone is located in United Kingdom (Uk)
+                    I'm a manufacturer for all kind of surgical instruments Customize products and LASER marking available in MHKSURGINOVA
+                </p>
+                <div class="stitch-hero__actions">
+                    <a class="button button--primary magnetic-link" href="/Products" data-depth-target>
+                        <span class="material-symbols-outlined" aria-hidden="true">precision_manufacturing</span>
+                        Explore Instruments
+                    </a>
+                    <a class="button button--ghost magnetic-link" href="/Categories" data-depth-target>
+                        <span class="material-symbols-outlined" aria-hidden="true">category</span>
+                        View Categories
+                    </a>
+                </div>
+            </div>
+
+            <aside class="stitch-hero__stage reveal" data-depth-target data-parallax-layer="1.2" aria-label="Live product preview">
+                @if (Model.HeroAppIcons.Count > 0)
+                {
+                    <div class="hero-social-dock" aria-label="Social media links">
+                        @foreach (var appIcon in Model.HeroAppIcons.Take(5))
+                        {
+                            var iconUrl = ResolveImageUrl(appIcon.IconUrl);
+                            <a class="hero-social-icon magnetic-link"
+                               href="@appIcon.LinkUrl"
+                               target="_blank"
+                               rel="noopener"
+                               style="--hero-social-icon: url('@iconUrl'); --hero-social-accent: @appIcon.AccentColor;"
+                               aria-label="@appIcon.Name"
+                               title="@appIcon.Name"
+                               data-depth-target>
+                                <span class="hero-social-icon__mark" aria-hidden="true"></span>
+                            </a>
+                        }
+                    </div>
+                }
+                <span class="stitch-hero__shadow" aria-hidden="true"></span>
+                <div class="stitch-hero__instrument" aria-hidden="true">
+                    <video data-lazy-src="/assets/cinematic/hero-surgical-instruments.mp4" muted loop playsinline></video>
+                </div>
+                <div class="stitch-hero__product">
+                    @if (heroProduct is not null)
+                    {
+                        <a class="button button--primary button--compact magnetic-link" href="/Products/@heroProduct.Slug" data-depth-target>Open Product</a>
+                    }
+                    else if (leadCategory is not null)
+                    {
+                        <a class="button button--primary button--compact magnetic-link" href="/Categories/@leadCategory.RouteKey" data-depth-target>Open Category</a>
+                    }
+                </div>
+            </aside>
+        </div>
+    </section>
+    @* === HERO_SLIDER_END === *@
+
+    <section class="shell section-block stitch-metrics" data-parallax-layer="1">
+        <div class="metric-grid">
+            @foreach (var metric in Model.Metrics.Take(4))
+            {
+                <article class="metric-card reveal" data-depth-target>
+                    <span class="metric-card__label">@metric.Label</span>
+                    <span class="metric-card__value">@metric.Value</span>
+                    <p class="metric-card__detail">@metric.Detail</p>
+                </article>
+            }
+        </div>
+    </section>
+
+    <section class="shell section-block stitch-section" id="categories" data-parallax-layer="1">
+        <div class="section-header reveal">
+            <div>
+                <p class="eyebrow">Explore Categories</p>
+                <h2>Specialties built from live database categories.</h2>
+            </div>
+            <a class="button button--ghost button--compact magnetic-link" href="/Categories" data-depth-target>View all</a>
+        </div>
+
+        @* === CATEGORY_LIST === *@
+        <div class="category-grid cinematic-grid">
+            @foreach (var category in Model.Categories)
+            {
+                <a class="card card--image stitch-card reveal" href="/Categories/@category.RouteKey" data-depth-target>
+                    <div class="card__image stitch-card__image">
+                            @{ 
+                                var raw = category.ImageUrl ?? string.Empty;
+                                var parts = raw.Split('|', StringSplitOptions.RemoveEmptyEntries);
+                                string? imagePart = null;
+                                string? videoPart = null;
+                                foreach (var p in parts)
+                                {
+                                    var lp = p.Trim();
+                                    if (lp.EndsWith(".mp4", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".webm", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".ogg", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".m4v", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".mov", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        videoPart = lp;
+                                    }
+                                    else
+                                    {
+                                        imagePart = lp;
+                                    }
+                                }
+
+                                if (!string.IsNullOrWhiteSpace(videoPart))
+                                {
+                                    if (!string.IsNullOrWhiteSpace(imagePart))
+                                    {
+                                        <video data-lazy-src="@ResolveImageUrl(videoPart)" poster="@ResolveImageUrl(imagePart)" muted playsinline preload="none"></video>
+                                    }
+                                    else
+                                    {
+                                        <video data-lazy-src="@ResolveImageUrl(videoPart)" muted playsinline preload="none"></video>
+                                    }
+                                }
+                                else if (!string.IsNullOrWhiteSpace(imagePart))
+                                {
+                                    <img src="@ResolveImageUrl(imagePart)" alt="@category.Name" loading="lazy" />
+                                }
+                            }
+                        </div>
+                    <div class="card__body stack">
+                        <span class="chip chip--primary">@category.Name</span>
+                        <h3>@category.Headline</h3>
+                        <p>@category.Summary</p>
+                        <div class="card__meta">
+                            <span class="muted">@category.ProductCount products</span>
+                            <span class="button button--ghost button--compact" aria-hidden="true">Browse</span>
+                        </div>
+                    </div>
+                </a>
+            }
+        </div>
+    </section>
+
+    <section class="shell section-block stitch-section" id="products" data-parallax-layer="1">
+        <div class="section-header reveal">
+            <div>
+                <p class="eyebrow">Featured Products</p>
+                <h2>Database-driven instruments ready for clinical review.</h2>
+            </div>
+            <a class="button button--ghost button--compact magnetic-link" href="/Products" data-depth-target>View all products</a>
+        </div>
+
+        @* === PRODUCT_CARD_START === *@
+        <div class="product-grid cinematic-grid stitch-product-grid">
+            @foreach (var product in featuredProducts)
+            {
+                <article class="card card--image stitch-card stitch-product-card reveal" data-depth-target>
+                    @* === PRODUCT_IMAGE === *@
+                    <div class="card__image stitch-card__image">
+                        <a class="product-card-link" href="/Products/@product.Slug" aria-label="Open @product.Name details" data-product-details-link>
+                            @{
+                                var raw = string.Join('|', new[] { product.ImageUrl, product.VideoUrl }
+                                    .Where(item => !string.IsNullOrWhiteSpace(item)));
+                                var parts = raw.Split('|', StringSplitOptions.RemoveEmptyEntries);
+                                string? imagePart = null;
+                                string? videoPart = null;
+                                foreach (var p in parts)
+                                {
+                                    var lp = p.Trim();
+                                    if (lp.EndsWith(".mp4", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".webm", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".ogg", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".m4v", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".mov", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        videoPart = lp;
+                                    }
+                                    else
+                                    {
+                                        imagePart = lp;
+                                    }
+                                }
+
+                                if (!string.IsNullOrWhiteSpace(videoPart))
+                                {
+                                    if (!string.IsNullOrWhiteSpace(imagePart))
+                                    {
+                                        <video data-lazy-src="@ResolveImageUrl(videoPart)" poster="@ResolveImageUrl(imagePart)" muted playsinline preload="none"></video>
+                                    }
+                                    else
+                                    {
+                                        <video data-lazy-src="@ResolveImageUrl(videoPart)" muted playsinline preload="none"></video>
+                                    }
+                                }
+                                else if (!string.IsNullOrWhiteSpace(imagePart))
+                                {
+                                    <img src="@ResolveImageUrl(imagePart)" alt="@product.Name" loading="lazy" />
+                                }
+                            }
+                        </a>
+                    </div>
+                    <div class="card__body stack">
+                        @* === PRODUCT_CATEGORY === *@
+                        <span class="chip chip--accent">@product.CategoryName</span>
+                        @* === PRODUCT_NAME === *@
+                        <h3>
+                            <a href="/Products/@product.Slug" data-depth-target data-product-details-link>@ShortProductTitle(product.Name)</a>
+                        </h3>
+                        <div class="visually-hidden" aria-hidden="true">
+                            <span>@product.Name</span>
+                            <span>@product.Summary</span>
+                        </div>
+                        @* === PRODUCT_PRICE === *@
+                        <div class="product-meta">
+                            <span class="product-price" data-price-usd="@product.Price.ToString(invariantCulture)">@product.Price.ToString("C2", usCulture)</span>
+                        </div>
+                    </div>
+                    <div class="card-actions stitch-card__actions">
+                        @if (product.StockQuantity > 0)
+                        {
+                            <form asp-controller="Cart" asp-action="Add" asp-route-id="@product.Id" method="post" data-cart-add-form>
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="returnUrl" value="/Cart" />
+                                <button class="button button--primary button--compact magnetic-link" type="submit" data-depth-target data-cart-add-button>Add to Cart</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <button class="button button--primary button--compact" type="button" disabled>Add to Cart</button>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+        @* === PRODUCT_CARD_END === *@
+    </section>
+
+    <section class="shell section-block stitch-section" id="about" data-parallax-layer="1">
+        <div class="stitch-trust-panel reveal" data-depth-target>
+            <div>
+                <p class="eyebrow">Trusted Flow</p>
+                <h2>From discovery to tracking, every step stays connected.</h2>
+            </div>
+            <div class="flow-grid">
+                @foreach (var step in Model.CommerceFlow)
+                {
+                    <article class="stitch-flow-card">
+                        <span class="chip chip--primary">@step.Step</span>
+                        <h3>@step.Title</h3>
+                        <p>@step.Description</p>
+                    </article>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="shell section-block stitch-section" id="contact" data-parallax-layer="1">
+        <div class="stitch-contact-panel reveal" data-depth-target>
+            <div class="stitch-contact-panel__copy">
+                <p class="eyebrow">Let's Connect</p>
+                <h2>Need product guidance or order support?</h2>
+                <p>Open the connected support, tracking, or catalog routes without leaving the real application flow.</p>
+            </div>
+            <div class="info-grid">
+                @foreach (var link in Model.OperationsLinks)
+                {
+                    <a class="card stitch-card" href="@link.Path" data-depth-target>
+                        <span class="material-symbols-outlined stitch-card__icon" aria-hidden="true">@link.Icon</span>
+                        <h3>@link.Title</h3>
+                        <p>@link.Description</p>
+                        <span class="muted">Open</span>
+                    </a>
+                }
+            </div>
+        </div>
+    </section>
+</div>
+
+@functions {
+    private static readonly HashSet<string> ProductCardTitleIgnoredWords = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "with", "and", "for", "of", "in", "the",
+        "orthopedic", "surgical", "surgery", "dental", "veterinary", "medical",
+        "stainless", "steel", "premium", "professional", "reusable"
+    };
+
+    private static string ShortProductTitle(string? productName)
+    {
+        if (string.IsNullOrWhiteSpace(productName))
+        {
+            return "Product";
+        }
+
+        var words = new List<string>();
+        var matches = System.Text.RegularExpressions.Regex.Matches(productName, @"[\p{L}\p{N}]+(?:[-/][\p{L}\p{N}]+)*");
+        foreach (System.Text.RegularExpressions.Match match in matches)
+        {
+            var word = match.Value.Trim();
+            if (!string.IsNullOrWhiteSpace(word) && !ProductCardTitleIgnoredWords.Contains(word))
+            {
+                words.Add(word);
+            }
+        }
+
+        if (words.Count == 0)
+        {
+            words.AddRange(productName.Split(' ', StringSplitOptions.RemoveEmptyEntries));
+        }
+
+        return string.Join(' ', words.Take(3));
+    }
+}

@@ -1,0 +1,96 @@
+@model SeoSettingsViewModel
+@{
+    ViewData["Title"] = "SEO Settings";
+}
+
+<section class="section-block form-card">
+    <form method="get" action="/admin/seo-settings" class="field-grid">
+        <div class="field">
+            <label for="pageKeySelect">Page Selector</label>
+            <select id="pageKeySelect" name="pageKey">
+                <option value="">Select page or product</option>
+                @foreach (var option in Model.PageOptions)
+                {
+                    <option value="@option.PageKey" selected="@(Model.Input.PageKey == option.PageKey)">@option.Label (@option.PageKey)</option>
+                }
+            </select>
+        </div>
+        <div class="inline-actions">
+            <button class="button button--ghost" type="submit">Load</button>
+        </div>
+    </form>
+</section>
+
+<section class="section-block form-card">
+    <form method="post" action="/admin/seo-settings" class="stack">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="muted"></div>
+
+        <div class="field">
+            <label asp-for="Input.PageKey">Page Selector</label>
+            <input asp-for="Input.PageKey" list="seoPageKeys" placeholder="Home or Product_5" />
+            <span asp-validation-for="Input.PageKey" class="muted"></span>
+            <datalist id="seoPageKeys">
+                @foreach (var option in Model.PageOptions)
+                {
+                    <option value="@option.PageKey">@option.Label</option>
+                }
+            </datalist>
+        </div>
+
+        <div class="field">
+            <label asp-for="Input.MetaTitle">Meta Title</label>
+            <input asp-for="Input.MetaTitle" maxlength="160" />
+            <span asp-validation-for="Input.MetaTitle" class="muted"></span>
+        </div>
+
+        <div class="field">
+            <label asp-for="Input.MetaDescription">Meta Description</label>
+            <textarea asp-for="Input.MetaDescription" maxlength="320"></textarea>
+            <span asp-validation-for="Input.MetaDescription" class="muted"></span>
+        </div>
+
+        <div class="field">
+            <label asp-for="Input.MetaKeywords">Meta Keywords</label>
+            <input asp-for="Input.MetaKeywords" maxlength="500" />
+            <span asp-validation-for="Input.MetaKeywords" class="muted"></span>
+        </div>
+
+        <button class="button button--primary" type="submit">Save / Update</button>
+    </form>
+</section>
+
+<section class="section-block table-card">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Page Key</th>
+                <th>Meta Title</th>
+                <th>Meta Description</th>
+                <th>Meta Keywords</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Settings.Count == 0)
+            {
+                <tr>
+                    <td colspan="5" class="muted">No SEO settings saved yet.</td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var setting in Model.Settings)
+                {
+                    <tr>
+                        <td><strong>@setting.PageKey</strong></td>
+                        <td>@setting.MetaTitle</td>
+                        <td>@setting.MetaDescription</td>
+                        <td>@setting.MetaKeywords</td>
+                        <td><a class="button button--ghost button--compact" href="/admin/seo-settings?pageKey=@setting.PageKey">Edit</a></td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</section>

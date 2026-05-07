@@ -1,0 +1,281 @@
+{
+  "title": "FAQ Assistant",
+  "subtitle": "Quick answers for product, ordering, and delivery questions.",
+  "languagePrompt": "Please select your preferred language",
+  "languages": [
+    {
+      "key": "en",
+      "label": "English"
+    },
+    {
+      "key": "ur",
+      "label": "Urdu"
+    },
+    {
+      "key": "roman-urdu",
+      "label": "Roman Urdu"
+    }
+  ],
+  "entries": [
+    {
+      "id": "products",
+      "question": {
+        "en": "What products do you offer?",
+        "ur": "آپ کون سی مصنوعات پیش کرتے ہیں؟",
+        "romanUrdu": "Aap kaun si products offer karte hain?"
+      },
+      "answer": {
+        "en": "We supply surgical instruments, diagnostic tools, hospital consumables, and specialty sets selected for dependable clinical use.",
+        "ur": "ہم سرجیکل آلات، ڈائگناسٹک ٹولز، ہسپتال کنزیومایبلز، اور مختلف شعبوں کے لیے خصوصی سیٹس فراہم کرتے ہیں۔",
+        "romanUrdu": "Hum surgical instruments, diagnostic tools, hospital consumables aur mukhtalif specialties ke liye sets provide karte hain."
+      }
+    },
+    {
+      "id": "certified",
+      "question": {
+        "en": "Do you sell certified surgical instruments?",
+        "ur": "کیا آپ تصدیق شدہ سرجیکل آلات فروخت کرتے ہیں؟",
+        "romanUrdu": "Kya aap certified surgical instruments farokht karte hain?"
+      },
+      "answer": {
+        "en": "Yes. Our catalog focuses on hospital-grade instruments manufactured to relevant quality standards, and supporting compliance documents can be shared on request.",
+        "ur": "جی ہاں۔ ہمارا کیٹلاگ ہسپتال گریڈ آلات پر مشتمل ہے جو متعلقہ معیار کے مطابق تیار کیے جاتے ہیں، اور درکار کمپلائنس دستاویزات درخواست پر فراہم کی جا سکتی ہیں۔",
+        "romanUrdu": "Ji haan. Hamara catalog hospital-grade instruments par mabni hai jo relevant quality standards ke mutabiq tayar kiye jate hain, aur compliance documents request par share kiye ja sakte hain."
+      }
+    },
+    {
+      "id": "materials",
+      "question": {
+        "en": "What materials are used?",
+        "ur": "مصنوعات میں کون سے میٹیریلز استعمال ہوتے ہیں؟",
+        "romanUrdu": "Products mein kaun se materials use hote hain?"
+      },
+      "answer": {
+        "en": "Most instruments are produced in medical-grade stainless steel, while selected lines may include tungsten carbide inserts, titanium, or other specialty materials.",
+        "ur": "زیادہ تر آلات میڈیکل گریڈ اسٹین لیس اسٹیل سے بنائے جاتے ہیں، جبکہ بعض خصوصی لائنز میں ٹنگسٹن کاربائیڈ، ٹائٹینیم، یا دیگر خاص میٹیریلز بھی شامل ہوتے ہیں۔",
+        "romanUrdu": "Zyada tar instruments medical-grade stainless steel se bante hain, jab ke kuch specialty lines mein tungsten carbide, titanium ya doosre khaas materials bhi shamil hote hain."
+      }
+    },
+    {
+      "id": "bulk-orders",
+      "question": {
+        "en": "Do you provide bulk orders?",
+        "ur": "کیا آپ بلک آرڈرز فراہم کرتے ہیں؟",
+        "romanUrdu": "Kya aap bulk orders provide karte hain?"
+      },
+      "answer": {
+        "en": "Yes. We support clinic, hospital, and distributor volume orders with coordinated quoting, lead-time confirmation, and packing plans.",
+        "ur": "جی ہاں۔ ہم کلینکس، ہسپتالوں، اور ڈسٹری بیوٹرز کے لیے بلک آرڈرز کے ساتھ مربوط کوٹیشن، لیڈ ٹائم کنفرمیشن، اور پیکنگ پلان فراہم کرتے ہیں۔",
+        "romanUrdu": "Ji haan. Hum clinics, hospitals aur distributors ke liye bulk orders ke sath coordinated quotation, lead-time confirmation aur packing plans provide karte hain."
+      }
+    },
+    {
+      "id": "tracking",
+      "question": {
+        "en": "How can I track my order?",
+        "ur": "میں اپنا آرڈر کیسے ٹریک کر سکتا ہوں؟",
+        "romanUrdu": "Main apna order kaise track kar sakta hoon?"
+      },
+      "answer": {
+        "en": "Once the order is processed, you can follow it through the tracking page or with the shipment details shared by our support team.",
+        "ur": "آرڈر پراسیس ہونے کے بعد آپ اسے ٹریکنگ پیج یا ہماری سپورٹ ٹیم کی جانب سے فراہم کردہ شپمنٹ تفصیلات کے ذریعے فالو کر سکتے ہیں۔",
+        "romanUrdu": "Order process hone ke baad aap usay tracking page ya hamari support team ki taraf se share ki gayi shipment details ke zariye follow kar sakte hain."
+      }
+    },
+    {
+      "id": "returns",
+      "question": {
+        "en": "What is your return policy?",
+        "ur": "آپ کی ریٹرن پالیسی کیا ہے؟",
+        "romanUrdu": "Aap ki return policy kya hai?"
+      },
+      "answer": {
+        "en": "Return and replacement requests are reviewed based on product condition, order type, and the reported issue. Please contact support as soon as a delivery concern appears.",
+        "ur": "ریٹرن اور ریپلیسمنٹ کی درخواستیں پراڈکٹ کی حالت، آرڈر کی نوعیت، اور رپورٹ شدہ مسئلے کے مطابق دیکھی جاتی ہیں۔ کسی بھی مسئلے کی صورت میں فوراً سپورٹ سے رابطہ کریں۔",
+        "romanUrdu": "Return aur replacement requests product condition, order type aur reported issue ke mutabiq review ki jati hain. Delivery concern samne aate hi support se rabta karein."
+      }
+    },
+    {
+      "id": "international-shipping",
+      "question": {
+        "en": "Do you offer international shipping?",
+        "ur": "کیا آپ بین الاقوامی شپنگ فراہم کرتے ہیں؟",
+        "romanUrdu": "Kya aap international shipping offer karte hain?"
+      },
+      "answer": {
+        "en": "Yes. International shipping can be arranged subject to destination regulations, documentation requirements, and courier availability.",
+        "ur": "جی ہاں۔ بین الاقوامی شپنگ منزل کے قواعد، دستاویزی تقاضوں، اور کوریئر دستیابی کے مطابق ترتیب دی جا سکتی ہے۔",
+        "romanUrdu": "Ji haan. International shipping destination regulations, documentation requirements aur courier availability ke mutabiq arrange ki ja sakti hai."
+      }
+    },
+    {
+      "id": "sterilized",
+      "question": {
+        "en": "Are your products sterilized?",
+        "ur": "کیا آپ کی مصنوعات اسٹرلائزڈ ہوتی ہیں؟",
+        "romanUrdu": "Kya aap ki products sterilized hoti hain?"
+      },
+      "answer": {
+        "en": "Sterile and non-sterile supply options depend on the product line. Our team can confirm packaging and sterilization status before dispatch.",
+        "ur": "اسٹرائل اور نان اسٹرائل سپلائی آپشنز پراڈکٹ لائن کے مطابق ہوتے ہیں۔ ہماری ٹیم ڈسپیچ سے پہلے پیکنگ اور اسٹرلائزیشن اسٹیٹس کنفرم کر سکتی ہے۔",
+        "romanUrdu": "Sterile aur non-sterile supply options product line ke mutabiq hote hain. Hamari team dispatch se pehle packing aur sterilization status confirm kar sakti hai."
+      }
+    },
+    {
+      "id": "custom-instruments",
+      "question": {
+        "en": "Can I request custom instruments?",
+        "ur": "کیا میں کسٹم آلات کی درخواست کر سکتا ہوں؟",
+        "romanUrdu": "Kya main custom instruments ki request kar sakta hoon?"
+      },
+      "answer": {
+        "en": "Yes. Custom specifications, OEM work, and specialty instrument requests can be reviewed with drawings, samples, or technical references.",
+        "ur": "جی ہاں۔ کسٹم اسپیسفیکیشنز، او ای ایم ورک، اور خصوصی آلات کی درخواستیں ڈرائنگز، سیمپلز، یا تکنیکی حوالہ جات کے ساتھ دیکھی جا سکتی ہیں۔",
+        "romanUrdu": "Ji haan. Custom specifications, OEM work aur specialty instrument requests ko drawings, samples ya technical references ke sath review kiya ja sakta hai."
+      }
+    },
+    {
+      "id": "payments",
+      "question": {
+        "en": "What payment methods are accepted?",
+        "ur": "کون سے ادائیگی کے طریقے قبول کیے جاتے ہیں؟",
+        "romanUrdu": "Kaun se payment methods accept kiye jate hain?"
+      },
+      "answer": {
+        "en": "We work with common business payment methods such as bank transfer and approved institutional arrangements. Final options are confirmed during order processing.",
+        "ur": "ہم عام بزنس پیمنٹ طریقوں جیسے بینک ٹرانسفر اور منظور شدہ ادارہ جاتی ادائیگی انتظامات کے ساتھ کام کرتے ہیں۔ حتمی آپشنز آرڈر پروسیسنگ کے دوران کنفرم کیے جاتے ہیں۔",
+        "romanUrdu": "Hum aam business payment methods jaise bank transfer aur approved institutional arrangements ke sath kaam karte hain. Final options order processing ke duran confirm kiye jate hain."
+      }
+    },
+    {
+      "id": "delivery-time",
+      "question": {
+        "en": "How long is delivery time?",
+        "ur": "ڈیلیوری میں کتنا وقت لگتا ہے؟",
+        "romanUrdu": "Delivery mein kitna waqt lagta hai?"
+      },
+      "answer": {
+        "en": "Delivery time depends on stock position, destination, and order size. Ready stock moves faster, while bulk or custom orders follow the confirmed lead time.",
+        "ur": "ڈیلیوری کا وقت اسٹاک پوزیشن، منزل، اور آرڈر کے سائز پر منحصر ہوتا ہے۔ ریڈی اسٹاک جلد روانہ ہو جاتا ہے، جبکہ بلک یا کسٹم آرڈرز منظور شدہ لیڈ ٹائم کے مطابق چلتے ہیں۔",
+        "romanUrdu": "Delivery time stock position, destination aur order size par depend karta hai. Ready stock jaldi nikal jata hai, jab ke bulk ya custom orders confirmed lead time ke mutabiq chalte hain."
+      }
+    },
+    {
+      "id": "warranty",
+      "question": {
+        "en": "Do you provide warranty?",
+        "ur": "کیا آپ وارنٹی فراہم کرتے ہیں؟",
+        "romanUrdu": "Kya aap warranty provide karte hain?"
+      },
+      "answer": {
+        "en": "We support genuine manufacturing and workmanship concerns through post-sale review and resolution. Warranty handling depends on product category and issue type.",
+        "ur": "ہم اصل مینوفیکچرنگ اور ورک مین شپ مسائل کے لیے فروخت کے بعد جائزہ اور حل کی سہولت دیتے ہیں۔ وارنٹی ہینڈلنگ پراڈکٹ کیٹیگری اور مسئلے کی نوعیت کے مطابق ہوتی ہے۔",
+        "romanUrdu": "Hum genuine manufacturing aur workmanship concerns ke liye post-sale review aur resolution provide karte hain. Warranty handling product category aur issue type ke mutabiq hoti hai."
+      }
+    },
+    {
+      "id": "hospital-grade",
+      "question": {
+        "en": "Are products hospital-grade?",
+        "ur": "کیا مصنوعات ہسپتال گریڈ ہیں؟",
+        "romanUrdu": "Kya products hospital-grade hain?"
+      },
+      "answer": {
+        "en": "Our range is selected for professional medical settings, with emphasis on precision, durability, and procurement suitability for clinical environments.",
+        "ur": "ہماری رینج پیشہ ورانہ طبی ماحول کے لیے منتخب کی جاتی ہے، جس میں درستگی، پائیداری، اور کلینیکل استعمال کے لیے موزونیت کو اہمیت دی جاتی ہے۔",
+        "romanUrdu": "Hamari range professional medical settings ke liye select ki jati hai, jahan precision, durability aur clinical use suitability par zor diya jata hai."
+      }
+    },
+    {
+      "id": "support",
+      "question": {
+        "en": "How do I contact support?",
+        "ur": "میں سپورٹ سے کیسے رابطہ کروں؟",
+        "romanUrdu": "Main support se kaise contact karoon?"
+      },
+      "answer": {
+        "en": "You can reach support through the website contact page, order communication channels, or the assistance details shared with your purchase record.",
+        "ur": "آپ ویب سائٹ کے کانٹیکٹ پیج، آرڈر کمیونیکیشن چینلز، یا آپ کے خریداری ریکارڈ کے ساتھ شیئر کی گئی معاونتی تفصیلات کے ذریعے سپورٹ سے رابطہ کر سکتے ہیں۔",
+        "romanUrdu": "Aap website ke contact page, order communication channels ya aap ke purchase record ke sath share ki gayi assistance details ke zariye support se rabta kar sakte hain."
+      }
+    },
+    {
+      "id": "discounts",
+      "question": {
+        "en": "Do you offer discounts for clinics?",
+        "ur": "کیا آپ کلینکس کے لیے ڈسکاؤنٹ دیتے ہیں؟",
+        "romanUrdu": "Kya aap clinics ke liye discount dete hain?"
+      },
+      "answer": {
+        "en": "Volume-based pricing can be arranged for clinics, hospitals, and recurring procurement programs after quote review.",
+        "ur": "کلینکس، ہسپتالوں، اور مستقل پروکیورمنٹ پروگرامز کے لیے کوٹیشن ریویو کے بعد والیوم بیسڈ پرائسنگ ترتیب دی جا سکتی ہے۔",
+        "romanUrdu": "Clinics, hospitals aur recurring procurement programs ke liye quote review ke baad volume-based pricing arrange ki ja sakti hai."
+      }
+    },
+    {
+      "id": "minimum-order",
+      "question": {
+        "en": "Do you have minimum order quantities?",
+        "ur": "کیا آپ کے ہاں منیمم آرڈر کوانٹیٹی ہوتی ہے؟",
+        "romanUrdu": "Kya aap ke han minimum order quantity hoti hai?"
+      },
+      "answer": {
+        "en": "Many standard catalog items can be ordered without heavy minimums, while custom, OEM, or export programs may carry quantity requirements.",
+        "ur": "بہت سی معیاری کیٹلاگ آئٹمز بغیر سخت منیمم کے آرڈر کی جا سکتی ہیں، جبکہ کسٹم، او ای ایم، یا ایکسپورٹ پروگرامز میں مقدار کی شرط ہو سکتی ہے۔",
+        "romanUrdu": "Kai standard catalog items baghair sakht minimum ke order kiye ja sakte hain, jab ke custom, OEM ya export programs mein quantity requirement ho sakti hai."
+      }
+    },
+    {
+      "id": "samples",
+      "question": {
+        "en": "Can I request samples before a bulk order?",
+        "ur": "کیا میں بلک آرڈر سے پہلے سیمپل مانگ سکتا ہوں؟",
+        "romanUrdu": "Kya main bulk order se pehle sample mang sakta hoon?"
+      },
+      "answer": {
+        "en": "Sample availability depends on the item category and sourcing plan. Our team can advise what is practical for evaluation before volume purchasing.",
+        "ur": "سیمپل کی دستیابی آئٹم کی کیٹیگری اور سورسنگ پلان پر منحصر ہوتی ہے۔ ہماری ٹیم والیوم پرچیز سے پہلے جائزے کے لیے مناسب آپشن بتا سکتی ہے۔",
+        "romanUrdu": "Sample availability item category aur sourcing plan par depend karti hai. Hamari team volume purchase se pehle evaluation ke liye munasib option bata sakti hai."
+      }
+    },
+    {
+      "id": "documents",
+      "question": {
+        "en": "Do you provide product or compliance documents?",
+        "ur": "کیا آپ پروڈکٹ یا کمپلائنس دستاویزات فراہم کرتے ہیں؟",
+        "romanUrdu": "Kya aap product ya compliance documents provide karte hain?"
+      },
+      "answer": {
+        "en": "Yes. Invoices, packing details, and applicable product or compliance documents can be shared according to the order and destination requirement.",
+        "ur": "جی ہاں۔ انوائس، پیکنگ تفصیلات، اور متعلقہ پروڈکٹ یا کمپلائنس دستاویزات آرڈر اور منزل کے تقاضوں کے مطابق فراہم کی جا سکتی ہیں۔",
+        "romanUrdu": "Ji haan. Invoice, packing details aur relevant product ya compliance documents order aur destination requirement ke mutabiq share kiye ja sakte hain."
+      }
+    },
+    {
+      "id": "packaging",
+      "question": {
+        "en": "How are products packaged?",
+        "ur": "مصنوعات کی پیکنگ کیسے کی جاتی ہے؟",
+        "romanUrdu": "Products ki packing kaise ki jati hai?"
+      },
+      "answer": {
+        "en": "Products are packed with transit safety and storage integrity in mind, using packaging suited to the item type and shipment method.",
+        "ur": "مصنوعات کی پیکنگ ٹرانزٹ سیفٹی اور اسٹوریج انٹیگریٹی کو مدنظر رکھتے ہوئے کی جاتی ہے، اور ہر آئٹم کی نوعیت اور شپمنٹ طریقے کے مطابق مناسب مواد استعمال ہوتا ہے۔",
+        "romanUrdu": "Products ki packing transit safety aur storage integrity ko madde nazar rakh kar ki jati hai, aur item type aur shipment method ke mutabiq munasib material use hota hai."
+      }
+    },
+    {
+      "id": "oem",
+      "question": {
+        "en": "Do you offer OEM or private label support?",
+        "ur": "کیا آپ او ای ایم یا پرائیویٹ لیبل سپورٹ دیتے ہیں؟",
+        "romanUrdu": "Kya aap OEM ya private label support dete hain?"
+      },
+      "answer": {
+        "en": "Selected bulk programs can be reviewed for OEM or private label support, depending on quantity, packaging scope, and technical feasibility.",
+        "ur": "منتخب بلک پروگرامز کے لیے او ای ایم یا پرائیویٹ لیبل سپورٹ مقدار، پیکنگ اسکوپ، اور تکنیکی موزونیت کے مطابق دیکھی جا سکتی ہے۔",
+        "romanUrdu": "Selected bulk programs ke liye OEM ya private label support quantity, packaging scope aur technical feasibility ke mutabiq review ki ja sakti hai."
+      }
+    }
+  ]
+}

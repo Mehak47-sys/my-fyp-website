@@ -1,0 +1,41 @@
+@model MhkSurginova.Web.Models.System.ValidationDashboardViewModel
+@{
+    Layout = "/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Validation";
+}
+
+<section class="shell section-block">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Validation</p>
+            <h1 class="section-title">@(Model.AllPassed ? "All checks passed" : "Validation issues found")</h1>
+        </div>
+        <span class="chip @(Model.AllPassed ? "chip--success" : "chip--warning")">@Model.GeneratedAtUtc.ToLocalTime().ToString("dd MMM yyyy HH:mm")</span>
+    </div>
+</section>
+
+<section class="shell section-block">
+    <div class="stack">
+        @foreach (var report in Model.Reports)
+        {
+            <article class="card">
+                <div class="card__meta">
+                    <div>
+                        <strong>@report.AgentName</strong>
+                        <p class="muted">@report.Summary</p>
+                    </div>
+                    <span class="chip @(report.Passed ? "chip--success" : "chip--warning")">@(report.Passed ? "Passed" : "Attention Needed")</span>
+                </div>
+                <ul class="detail-list">
+                    @foreach (var check in report.Checks)
+                    {
+                        <li>
+                            <strong>@check.Title</strong>
+                            <span class="muted">@check.Detail</span>
+                        </li>
+                    }
+                </ul>
+            </article>
+        }
+    </div>
+</section>

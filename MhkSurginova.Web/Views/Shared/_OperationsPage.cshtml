@@ -1,0 +1,105 @@
+@model InfoPageViewModel
+
+<section class="shell section-block">
+    <div class="hero">
+        <div class="hero__grid">
+            <div class="stack stack--lg">
+                <p class="eyebrow">@Model.Eyebrow</p>
+                <h1 class="hero__title">@Model.Title</h1>
+                <p class="hero__copy">@Model.Summary</p>
+            </div>
+            <div class="hero-image">
+                <img src="@ResolveImageUrl(Model.HeroImageUrl)" alt="@Model.Title" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="shell section-block">
+    <div class="metric-grid">
+        @foreach (var metric in Model.Metrics)
+        {
+            <article class="metric-card">
+                <span class="metric-card__label">@metric.Label</span>
+                <span class="metric-card__value">@metric.Value</span>
+                <p class="metric-card__detail">@metric.Detail</p>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="shell section-block">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Key Areas</p>
+            <h2>@Model.Title Workstreams</h2>
+        </div>
+    </div>
+
+    <div class="info-grid">
+        @foreach (var item in Model.Highlights)
+        {
+            <a class="card" href="@item.LinkPath">
+                <span class="chip chip--primary">@item.Title</span>
+                <h3>@item.Title</h3>
+                <p>@item.Description</p>
+                <span class="muted">@item.LinkLabel</span>
+            </a>
+        }
+    </div>
+</section>
+
+<section class="shell section-block">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Operational Flow</p>
+            <h2>@Model.Title Sequence</h2>
+        </div>
+    </div>
+
+    <div class="flow-grid">
+        @foreach (var step in Model.FlowSteps)
+        {
+            <article class="card">
+                <span class="chip chip--primary">@step.Step</span>
+                <h3>@step.Title</h3>
+                <p>@step.Description</p>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="shell section-block">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Operational Ledger</p>
+            <h2>@Model.Title Data Surface</h2>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Primary</th>
+                    <th>Secondary</th>
+                    <th>Reference</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.LedgerRows)
+                {
+                    <tr>
+                        <td>@row.Primary</td>
+                        <td>@row.Secondary</td>
+                        <td>@row.Tertiary</td>
+                        <td><span class="chip chip--muted">@row.Status</span></td>
+                        <td><a class="button button--ghost button--compact" href="@row.ActionPath">@row.ActionLabel</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

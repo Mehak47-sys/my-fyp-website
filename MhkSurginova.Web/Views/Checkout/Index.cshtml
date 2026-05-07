@@ -1,0 +1,136 @@
+@model CheckoutPageViewModel
+@{
+    ViewData["Title"] = "Checkout";
+    var invariantCulture = System.Globalization.CultureInfo.InvariantCulture;
+}
+
+<section class="shell section-block">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Checkout</p>
+            <h1 class="section-title">Complete your order with secure manual payment instructions.</h1>
+        </div>
+    </div>
+</section>
+
+<section class="shell section-block">
+    <div class="split-layout">
+        <div class="form-card">
+            @if (Model.RequiresLogin)
+            {
+                <div class="card">
+                    <h3>Customer login required</h3>
+                    <p class="muted">Sign in to save your address, place an order, and track fulfillment from your dashboard.</p>
+                    <a class="button button--primary" href="@Model.CheckoutLoginPath">Login to Continue</a>
+                </div>
+            }
+            else if (Model.RequiresCustomerAccount)
+            {
+                <div class="card">
+                    <h3>Customer account required</h3>
+                    <p class="muted">You are currently signed in with an internal admin account. Sign out and continue with a customer account to place storefront orders.</p>
+                    <form method="post" action="/admin/logout">
+                        <button class="button button--primary" type="submit">Sign Out of Admin</button>
+                    </form>
+                </div>
+            }
+
+            <form method="post" class="stack">
+                <div asp-validation-summary="ModelOnly" class="muted"></div>
+                <div class="field-grid">
+                    <div class="field">
+                        <label asp-for="Checkout.CustomerName"></label>
+                        <input asp-for="Checkout.CustomerName" />
+                    </div>
+                    <div class="field">
+                        <label asp-for="Checkout.CustomerEmail"></label>
+                        <input asp-for="Checkout.CustomerEmail" />
+                    </div>
+                </div>
+                <div class="field-grid">
+                    <div class="field">
+                        <label asp-for="Checkout.Organization"></label>
+                        <input asp-for="Checkout.Organization" />
+                    </div>
+                    <div class="field">
+                        <label asp-for="Checkout.Department"></label>
+                        <input asp-for="Checkout.Department" />
+                    </div>
+                </div>
+                <div class="field-grid">
+                    <div class="field">
+                        <label asp-for="Checkout.Phone"></label>
+                        <input asp-for="Checkout.Phone" />
+                    </div>
+                    <div class="field">
+                        <label asp-for="Checkout.PaymentMethod"></label>
+                        <input asp-for="Checkout.PaymentMethod" />
+                    </div>
+                </div>
+                <div class="field">
+                    <label asp-for="Checkout.AddressLine1"></label>
+                    <input asp-for="Checkout.AddressLine1" />
+                </div>
+                <div class="field-grid">
+                    <div class="field">
+                        <label asp-for="Checkout.City"></label>
+                        <input asp-for="Checkout.City" />
+                    </div>
+                    <div class="field">
+                        <label asp-for="Checkout.Region"></label>
+                        <input asp-for="Checkout.Region" />
+                    </div>
+                </div>
+                <div class="field-grid">
+                    <div class="field">
+                        <label asp-for="Checkout.Country"></label>
+                        <input asp-for="Checkout.Country" />
+                    </div>
+                    <div class="field">
+                        <label asp-for="Checkout.PostalCode"></label>
+                        <input asp-for="Checkout.PostalCode" />
+                    </div>
+                </div>
+                <div class="field">
+                    <label asp-for="Checkout.OrderNotes"></label>
+                    <textarea asp-for="Checkout.OrderNotes"></textarea>
+                </div>
+                <button class="button button--primary button--full" type="submit" @(Model.RequiresLogin || Model.RequiresCustomerAccount ? "disabled" : null)>Place Order</button>
+            </form>
+        </div>
+
+        <aside class="sticky-card stack">
+            <div class="summary-card">
+                <h2>Order Summary</h2>
+                <div class="stack">
+                    @foreach (var item in Model.Items)
+                    {
+                        <div class="summary-row">
+                            <span>@item.Name x @item.Quantity</span>
+                            <strong data-price-usd="@item.LineTotal.ToString(invariantCulture)">@item.LineTotal.ToString("C0")</strong>
+                        </div>
+                    }
+                </div>
+                <hr />
+                <div class="summary-row"><span>Subtotal</span><strong data-price-usd="@Model.Summary.Subtotal.ToString(invariantCulture)">@Model.Summary.Subtotal.ToString("C0")</strong></div>
+                <div class="summary-row"><span>Shipping</span><strong data-price-usd="@Model.Summary.Shipping.ToString(invariantCulture)">@Model.Summary.Shipping.ToString("C0")</strong></div>
+                <div class="summary-row"><span>Tax</span><strong data-price-usd="@Model.Summary.Tax.ToString(invariantCulture)">@Model.Summary.Tax.ToString("C0")</strong></div>
+                <div class="summary-row"><span>Discount</span><strong data-price-usd="@Model.Summary.Discount.ToString(invariantCulture)">@Model.Summary.Discount.ToString("C0")</strong></div>
+                <div class="summary-row"><span>Total</span><strong data-price-usd="@Model.Summary.Total.ToString(invariantCulture)">@Model.Summary.Total.ToString("C0")</strong></div>
+            </div>
+
+            <div class="card stack">
+                <h3>@Model.PaymentInstructions.Title</h3>
+                <p class="muted">@Model.PaymentInstructions.InstructionText</p>
+                <ul class="detail-list">
+                    <li><strong>Bank</strong><span class="muted">@Model.PaymentInstructions.BankName</span></li>
+                    <li><strong>Account Title</strong><span class="muted">@Model.PaymentInstructions.AccountTitle</span></li>
+                    <li><strong>Account Number</strong><span class="muted">@Model.PaymentInstructions.AccountNumber</span></li>
+                    <li><strong>Transfer Note</strong><span class="muted">@Model.PaymentInstructions.TransferNote</span></li>
+                    <li><strong>Support</strong><span class="muted">@Model.PaymentInstructions.SupportEmail &bull; @Model.PaymentInstructions.SupportPhone</span></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</section>
+

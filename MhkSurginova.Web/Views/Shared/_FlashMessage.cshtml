@@ -1,0 +1,12 @@
+@{
+    var flashMessage = TempData["FlashMessage"] as string;
+    var flashTone = TempData["FlashTone"] as string ?? "info";
+}
+
+@if (!string.IsNullOrWhiteSpace(flashMessage))
+{
+    <div class="flash flash--@flashTone" role="status">
+        <span class="material-symbols-outlined">info</span>
+        <span>@flashMessage</span>
+    </div>
+}

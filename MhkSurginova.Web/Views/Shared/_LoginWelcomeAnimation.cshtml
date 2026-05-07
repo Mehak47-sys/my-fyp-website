@@ -1,0 +1,43 @@
+@{
+    var showWelcome = string.Equals(TempData["LoginWelcome"] as string, "customer", StringComparison.OrdinalIgnoreCase);
+}
+
+@if (showWelcome)
+{
+    <div class="login-welcome" data-login-welcome role="status" aria-live="polite">
+        <div class="login-welcome__backdrop" data-login-welcome-close aria-hidden="true"></div>
+        <section class="login-welcome__panel" aria-label="Login success">
+            <button class="login-welcome__close" type="button" data-login-welcome-close aria-label="Close welcome message">
+                <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+
+            <div class="login-welcome__scene" aria-hidden="true">
+                <span class="login-welcome__ring"></span>
+                <span class="login-welcome__ring login-welcome__ring--small"></span>
+                <span class="login-welcome__sun"></span>
+                <span class="login-welcome__pulse"></span>
+                <span class="login-welcome__ray login-welcome__ray--one"></span>
+                <span class="login-welcome__ray login-welcome__ray--two"></span>
+                <span class="login-welcome__ray login-welcome__ray--three"></span>
+                <span class="login-welcome__spark login-welcome__spark--one"></span>
+                <span class="login-welcome__spark login-welcome__spark--two"></span>
+                <span class="login-welcome__spark login-welcome__spark--three"></span>
+                <span class="material-symbols-outlined login-welcome__check">verified</span>
+            </div>
+
+            <div class="login-welcome__copy">
+                <p class="eyebrow">Customer Login</p>
+                <h2>
+                    <span>Welcome to</span>
+                    <strong>MHK Surginova</strong>
+                </h2>
+                <p>Thanks for joining. You are now successfully logged in.</p>
+            </div>
+
+            <div class="login-welcome__actions">
+                <a class="button button--primary button--compact" href="/Products">Explore Products</a>
+                <button class="button button--ghost button--compact" type="button" data-login-welcome-close>Continue</button>
+            </div>
+        </section>
+    </div>
+}

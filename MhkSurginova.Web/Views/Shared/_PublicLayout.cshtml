@@ -1,0 +1,165 @@
+@inject MhkSurginova.Web.Services.INavigationService NavigationService
+@inject MhkSurginova.Web.Services.ISeoService SeoService
+@{
+    var currentPath = Context.Request.Path.Value ?? "/";
+    var navigation = await NavigationService.GetPublicNavigationAsync(User, currentPath);
+    var pageClass = ViewData["PageClass"] as string ?? string.Empty;
+    var seoPageKey = SeoService.ResolvePageKey(Context, ViewData);
+    var seoSetting = await SeoService.GetByPageKeyAsync(seoPageKey, Context.RequestAborted);
+    var fallbackTitle = ViewData["MetaTitle"] as string
+        ?? (ViewData["Title"] is string title && !string.IsNullOrWhiteSpace(title)
+            ? $"{title} - MHK Surginova"
+            : "MHK Surginova");
+    var fallbackDescription = ViewData["MetaDescription"] as string
+        ?? "MHK Surginova provides precision surgical instruments, product catalog browsing, cart checkout, and order tracking.";
+    var fallbackKeywords = ViewData["MetaKeywords"] as string
+        ?? "surgical instruments, medical tools, MHK Surginova, orthopedic instruments, dental instruments";
+    var metaTitle = !string.IsNullOrWhiteSpace(seoSetting?.MetaTitle) ? seoSetting.MetaTitle : fallbackTitle;
+    var metaDescription = !string.IsNullOrWhiteSpace(seoSetting?.MetaDescription) ? seoSetting.MetaDescription : fallbackDescription;
+    var metaKeywords = !string.IsNullOrWhiteSpace(seoSetting?.MetaKeywords) ? seoSetting.MetaKeywords : fallbackKeywords;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@metaTitle</title>
+    <meta name="title" content="@metaTitle" />
+    <meta name="description" content="@metaDescription" />
+    <meta name="keywords" content="@metaKeywords" />
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem("mhk-surginova-theme") === "dark") {
+                    document.documentElement.classList.add("dark-mode");
+                    document.documentElement.dataset.theme = "dark";
+                }
+            } catch (error) {
+            }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;500;700" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="site-body @pageClass">
+    <div class="cursor-light" aria-hidden="true" data-cursor-light></div>
+    <div class="cursor-trail" aria-hidden="true" data-cursor-trail></div>
+    @* === NAVBAR_START === *@
+    <header class="public-header">
+        <div class="shell public-header__inner">
+            <a class="brand" href="/">
+                <img class="brand__logo brand__logo--light" src="~/images/logo.png" asp-append-version="true" alt="MHK Surginova logo" />
+                <img class="brand__logo brand__logo--dark" src="~/images/logo-dark.png" asp-append-version="true" alt="MHK Surginova logo" />
+                <span>
+                    <span class="brand__title">MHK Surginova</span>
+                     
+                </span>
+            </a>
+
+
+            @* === NAVBAR_LINKS === *@
+            <nav class="public-nav" aria-label="Primary">
+                @foreach (var link in navigation.MainLinks)
+                {
+                    if (link.Label == "Categories")
+                    {
+                        <div class="nav-dropdown">
+                            <a class="nav-link @(link.IsActive ? "is-active" : null)" href="@link.Path">@link.Label</a>
+                            <div class="nav-dropdown__menu">
+                                @foreach (var category in navigation.Categories)
+                                {
+                                    <a class="nav-dropdown__item" href="/Categories/@category.RouteKey">
+                                        <strong>@category.Name</strong>
+                                        <span>@category.ProductCount products</span>
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <a class="nav-link @(link.IsActive ? "is-active" : null)" href="@link.Path">@link.Label</a>
+                    }
+                }
+            </nav>
+
+            <div class="public-actions">
+                <label class="visually-hidden" for="currencySelector">Currency</label>
+                <select id="currencySelector" class="currency-selector" data-currency-selector aria-label="Currency">
+                    <option value="USD">USD ($)</option>
+                    <option value="GBP">GBP (£)</option>
+                    <option value="JPY">JPY (¥)</option>
+                    <option value="CNY">CNY (¥)</option>
+                    <option value="PKR">PKR (Rs)</option>
+                    <option value="INR">INR (₹)</option>
+                </select>
+                @* === SEARCH_ICON_ONLY === *@
+                <button class="button button--ghost button--icon header-search__trigger" type="button" data-search-open aria-label="Open search">
+                    <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                </button>
+                @await Html.PartialAsync("_ThemeToggle")
+                <a class="button button--ghost button--icon cart-button" href="/Cart" aria-label="View cart">
+                    <span class="material-symbols-outlined">shopping_cart</span>
+                    @if (navigation.CartCount > 0)
+                    {
+                        <span class="cart-count">@navigation.CartCount</span>
+                    }
+                </a>
+                @* === AUTH_SECTION === *@
+                <a class="button button--primary button--compact" href="@navigation.AccountPath">@navigation.AccountLabel</a>
+                @if (navigation.IsAuthenticated)
+                {
+                    <form method="post" action="@navigation.SecondaryAccountPath">
+                        <button class="button button--ghost button--compact" type="submit">Logout</button>
+                    </form>
+                }
+            </div>
+        </div>
+    </header>
+    @* === NAVBAR_END === *@
+
+    <main class="site-main">
+        <div class="shell">
+            @await Html.PartialAsync("_FlashMessage")
+        </div>
+        @RenderBody()
+    </main>
+
+    <footer class="public-footer">
+        <div class="shell footer-grid">
+            <section>
+                <h2 class="footer-heading">MHK Surginova</h2>
+                <p class="footer-copy">A connected surgical commerce platform that reuses the original exported designs inside one real ASP.NET Core MVC application.</p>
+            </section>
+            <section>
+                <h3 class="footer-heading">Specialties</h3>
+                <div class="footer-links">
+                    @foreach (var category in navigation.Categories)
+                    {
+                        <a href="/Categories/@category.RouteKey">@category.Name</a>
+                    }
+                </div>
+            </section>
+            <section>
+                <h3 class="footer-heading">Utilities</h3>
+                <div class="footer-links">
+                    @foreach (var link in navigation.FooterLinks)
+                    {
+                        <a href="@link.Path">@link.Label</a>
+                    }
+                    <a href="/Home/Support">Support</a>
+                </div>
+            </section>
+        </div>
+    </footer>
+
+    @await Html.PartialAsync("_SearchModal")
+    @await Html.PartialAsync("_LoginWelcomeAnimation")
+    @await Component.InvokeAsync("FaqChatbot")
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

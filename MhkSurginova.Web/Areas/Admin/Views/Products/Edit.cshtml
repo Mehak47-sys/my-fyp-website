@@ -1,0 +1,177 @@
+@model ProductEditorViewModel
+@{
+    ViewData["Title"] = Model.IsEditMode ? "Edit Product" : "Add Product";
+}
+
+<section class="editor-layout">
+    <div class="form-card">
+        <form method="post" class="stack" enctype="multipart/form-data">
+            <input asp-for="Input.Id" type="hidden" />
+            <div asp-validation-summary="All" class="muted"></div>
+            <div class="field-grid">
+                <div class="field">
+                    <label asp-for="Input.Name"></label>
+                    <input asp-for="Input.Name" />
+                </div>
+                <div class="field">
+                    <label asp-for="Input.CategoryId"></label>
+                    <select asp-for="Input.CategoryId">
+                        @foreach (var category in Model.Categories)
+                        {
+                            <option value="@category.Id">@category.Name</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="field-grid">
+                <div class="field">
+                    <label asp-for="Input.Slug"></label>
+                    <input asp-for="Input.Slug" />
+                </div>
+                <div class="field">
+                    <label asp-for="Input.Sku"></label>
+                    <input asp-for="Input.Sku" />
+                </div>
+            </div>
+            <div class="field-grid">
+                <div class="field">
+                    <label asp-for="Input.Price"></label>
+                    <input asp-for="Input.Price" />
+                </div>
+                <div class="field">
+                    <label asp-for="Input.CompareAtPrice"></label>
+                    <input asp-for="Input.CompareAtPrice" />
+                </div>
+            </div>
+            <div class="field-grid">
+                <div class="field">
+                    <label asp-for="Input.StockQuantity"></label>
+                    <input asp-for="Input.StockQuantity" />
+                </div>
+                <div class="field">
+                    <label asp-for="Input.LeadTimeDays"></label>
+                    <input asp-for="Input.LeadTimeDays" />
+                </div>
+            </div>
+            <div class="field">
+                <label>Current Media</label>
+                <input asp-for="Input.ImageUrl" type="hidden" />
+                <input asp-for="Input.VideoUrl" type="hidden" />
+                @Html.ValidationMessageFor(model => model.Input.ImageUrl, null, new { @class = "muted" })
+                @Html.ValidationMessage("Input.ImageFiles", null, new { @class = "muted" })
+                @Html.ValidationMessage("Input.VideoFile", null, new { @class = "muted" })
+                <div class="admin-media-list" data-admin-media-list>
+                    @{ 
+                        var raw = string.Join('|', new[] { Model.Input.ImageUrl, Model.Input.VideoUrl }
+                            .Where(item => !string.IsNullOrWhiteSpace(item)));
+                        var parts = raw.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+                        var videoParts = parts.Where(part => part.EndsWith(".mp4", StringComparison.OrdinalIgnoreCase) || part.EndsWith(".webm", StringComparison.OrdinalIgnoreCase) || part.EndsWith(".ogg", StringComparison.OrdinalIgnoreCase) || part.EndsWith(".m4v", StringComparison.OrdinalIgnoreCase) || part.EndsWith(".mov", StringComparison.OrdinalIgnoreCase)).ToArray();
+                        var imageParts = parts.Except(videoParts, StringComparer.OrdinalIgnoreCase).ToArray();
+                        var mediaIndex = 0;
+
+                        foreach (var videoPart in videoParts)
+                        {
+                            var removeId = $"remove-media-{mediaIndex++}";
+                            <div class="admin-media-item" data-media-item>
+                                <video src="@ResolveImageUrl(videoPart)" controls muted playsinline></video>
+                                <label class="admin-media-remove" for="@removeId">
+                                    <input id="@removeId" type="checkbox" name="Input.RemovedMediaUrls" value="@videoPart" data-media-remove />
+                                    Remove
+                                </label>
+                            </div>
+                        }
+
+                        foreach (var imagePart in imageParts)
+                        {
+                            var removeId = $"remove-media-{mediaIndex++}";
+                            <div class="admin-media-item" data-media-item>
+                                <img src="@ResolveImageUrl(imagePart)" alt="@Model.Input.Name" />
+                                <label class="admin-media-remove" for="@removeId">
+                                    <input id="@removeId" type="checkbox" name="Input.RemovedMediaUrls" value="@imagePart" data-media-remove />
+                                    Remove
+                                </label>
+                            </div>
+                        }
+
+                        if (parts.Length == 0)
+                        {
+                            <p class="muted">No media selected.</p>
+                        }
+                    }
+                </div>
+
+                <label asp-for="Input.ImageFiles">Upload Images</label>
+                <input asp-for="Input.ImageFiles" type="file" accept="image/*" multiple />
+
+                <label asp-for="Input.VideoFile">Upload Video</label>
+                <input type="file" name="VideoFile" accept="video/*" />
+            </div>
+            <div class="field">
+                <label asp-for="Input.ExternalLink"></label>
+                <input asp-for="Input.ExternalLink" />
+            </div>
+            <div class="field">
+                <label asp-for="Input.ShortDescription"></label>
+                <input asp-for="Input.ShortDescription" />
+            </div>
+            <div class="field">
+                <label asp-for="Input.LongDescription"></label>
+                <textarea asp-for="Input.LongDescription"></textarea>
+            </div>
+            <div class="field-grid">
+                <div class="field">
+                    <label asp-for="Input.Material"></label>
+                    <input asp-for="Input.Material" />
+                </div>
+                <div class="field">
+                    <label asp-for="Input.SterilizationMethod"></label>
+                    <input asp-for="Input.SterilizationMethod" />
+                </div>
+            </div>
+            <div class="field">
+                <label asp-for="Input.ComplianceNotes"></label>
+                <input asp-for="Input.ComplianceNotes" />
+            </div>
+            <div class="field">
+                <label asp-for="Input.ClinicalApplication"></label>
+                <textarea asp-for="Input.ClinicalApplication"></textarea>
+            </div>
+            <div class="field">
+                <label asp-for="Input.Highlights"></label>
+                <textarea asp-for="Input.Highlights"></textarea>
+            </div>
+            <div class="field">
+                <label asp-for="Input.Packaging"></label>
+                <input asp-for="Input.Packaging" />
+            </div>
+            <div class="field-grid">
+                <div class="field">
+                    <label asp-for="Input.Badge"></label>
+                    <input asp-for="Input.Badge" />
+                </div>
+                <div class="field">
+                    <label>
+                        <input asp-for="Input.Featured" />
+                        Featured product
+                    </label>
+                </div>
+            </div>
+            <button class="button button--primary" type="submit">Save Product</button>
+        </form>
+    </div>
+
+    <aside class="card stack">
+        <h3>Module consolidation</h3>
+        <p class="muted">This editor replaces the old add/edit product, product details admin, and duplicated product ledger exports with one reusable CRUD surface.</p>
+    </aside>
+</section>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('[data-media-remove]').forEach((checkbox) => {
+            checkbox.addEventListener('change', () => {
+                checkbox.closest('[data-media-item]')?.classList.toggle('is-marked-remove', checkbox.checked);
+            });
+        });
+    </script>
+}

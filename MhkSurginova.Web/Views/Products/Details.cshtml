@@ -1,0 +1,368 @@
+@model ProductDetailsViewModel
+@{
+    ViewData["Title"] = Model.Product.Name;
+    ViewData["SeoPageKey"] = $"Product_{Model.Product.Id}";
+    ViewData["MetaTitle"] = Model.Product.Name;
+    ViewData["MetaDescription"] = Model.LongDescription;
+    const string whatsappNumber = "923000000000";
+    var whatsappMessage = System.Net.WebUtility.UrlEncode($"Hello MHK Surginova, I want to ask about {Model.Product.Name} (SKU: {Model.Product.Sku}).");
+    var whatsappUrl = $"https://wa.me/{whatsappNumber}?text={whatsappMessage}";
+    var usCulture = new System.Globalization.CultureInfo("en-US");
+    var invariantCulture = System.Globalization.CultureInfo.InvariantCulture;
+    var isSale = Model.Product.CompareAtPrice.HasValue && Model.Product.CompareAtPrice.Value > Model.Product.Price;
+}
+
+<section class="shell section-block product-detail-page">
+    <div class="split-layout product-detail-page__layout">
+        <div class="stack stack--lg product-detail-main">
+            @* === PRODUCT_IMAGE === *@
+            <div class="hero-image card product-detail-media">
+                @{
+                        // Prefer explicit product ImageUrl (may contain image|video). Fallback to gallery primary image only when no product ImageUrl provided.
+                        var source = string.Join('|', new[] { Model.Product.ImageUrl, Model.Product.VideoUrl }
+                            .Where(item => !string.IsNullOrWhiteSpace(item)));
+                        if (string.IsNullOrWhiteSpace(source))
+                        {
+                            var primary = Model.Gallery.FirstOrDefault(image => image.IsPrimary)?.Url;
+                            source = !string.IsNullOrWhiteSpace(primary) ? primary : string.Empty;
+                        }
+
+                        string? imagePart = null;
+                        string? videoPart = null;
+                        if (!string.IsNullOrWhiteSpace(source))
+                        {
+                            var parts = source.Split('|', StringSplitOptions.RemoveEmptyEntries);
+                            foreach (var p in parts)
+                            {
+                                var lp = p.Trim();
+                                if (lp.EndsWith(".mp4", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".webm", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".ogg", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".m4v", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".mov", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    videoPart = lp;
+                                }
+                                else
+                                {
+                                    imagePart = lp;
+                                }
+                            }
+                        }
+
+                        if (!string.IsNullOrWhiteSpace(videoPart))
+                        {
+                            if (!string.IsNullOrWhiteSpace(imagePart))
+                            {
+                                <video class="product-detail-video" data-lazy-src="@ResolveImageUrl(videoPart)" poster="@ResolveImageUrl(imagePart)" controls muted playsinline></video>
+                            }
+                            else
+                            {
+                                <video class="product-detail-video" data-lazy-src="@ResolveImageUrl(videoPart)" controls muted playsinline></video>
+                            }
+                        }
+                        else if (!string.IsNullOrWhiteSpace(imagePart))
+                        {
+                            <img src="@ResolveImageUrl(imagePart)" alt="@Model.Product.Name" />
+                        }
+                        else
+                        {
+                            <img src="/assets/placeholders/product-placeholder.png" alt="@Model.Product.Name" />
+                        }
+                    }
+            </div>
+
+            @if (Model.Gallery.Count > 1)
+            {
+                <div class="info-grid">
+                    @foreach (var image in Model.Gallery)
+                    {
+                        <article class="card card--image">
+                            <div class="card__image">
+                                <img src="@ResolveImageUrl(image.Url)" alt="@image.AltText" />
+                            </div>
+                        </article>
+                    }
+                </div>
+            }
+
+            @* === PRODUCT_CARD_START === *@
+            <div class="card stack product-detail-copy">
+                @* === PRODUCT_CATEGORY === *@
+                <p class="eyebrow">@Model.Category.Name</p>
+                @* === PRODUCT_NAME === *@
+                <h1 class="section-title">@Model.Product.Name</h1>
+                @* === PRODUCT_PRICE === *@
+                <div class="price-inline">
+                    <span class="product-price" data-price-usd="@Model.Product.Price.ToString(invariantCulture)">@Model.Product.Price.ToString("C2", usCulture)</span>
+                    @if (isSale)
+                    {
+                        <span class="muted strike" data-price-usd="@Model.Product.CompareAtPrice!.Value.ToString(invariantCulture)">@Model.Product.CompareAtPrice!.Value.ToString("C2", usCulture)</span>
+                        <span class="chip chip--accent">SALE</span>
+                    }
+                </div>
+                <p class="content-copy">@Model.LongDescription</p>
+                <div class="pill-list">
+                    <span class="chip chip--primary">SKU: @Model.Product.Sku</span>
+                    <span class="chip @(Model.Product.StockQuantity > 0 ? "chip--success" : "chip--warning")">@(Model.Product.StockQuantity > 0 ? $"{Model.Product.StockQuantity} in stock" : "Out of stock")</span>
+                    <span class="chip chip--accent">@Model.Product.CategoryName</span>
+                </div>
+            </div>
+            @* === PRODUCT_CARD_END === *@
+
+            <div class="card">
+                <h3>Specifications</h3>
+                <ul class="detail-list">
+                    @foreach (var spec in Model.Specifications)
+                    {
+                        <li>
+                            <strong>@spec.Label</strong>
+                            <span class="muted">@spec.Value</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+
+            <div class="card" id="reviews">
+                <h3>Approved Reviews</h3>
+                @if (Model.Reviews.Count == 0)
+                {
+                    <p class="muted">No approved reviews yet.</p>
+                }
+                else
+                {
+                    <div class="stack">
+                        @foreach (var review in Model.Reviews)
+                        {
+                            <article class="card">
+                                <div class="card__meta">
+                                    <strong>@review.Title</strong>
+                                    <span class="chip chip--success">@review.Rating/5</span>
+                                </div>
+                                <p>@review.Comment</p>
+                                <span class="muted">@review.CustomerName &bull; @review.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy")</span>
+                            </article>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        <aside class="sticky-card stack">
+            <div class="purchase-panel">
+                <div class="purchase-panel__head">
+                    <div>
+                        <span class="purchase-panel__label">Product SKU</span>
+                        <strong>@Model.Product.Sku</strong>
+                    </div>
+                    <div>
+                        <span class="purchase-panel__label">Minimum Order</span>
+                        <strong>1 Unit</strong>
+                    </div>
+                </div>
+
+                <div class="purchase-panel__price">
+                    <span class="purchase-panel__label">Price</span>
+                    <strong data-price-usd="@Model.Product.Price.ToString(invariantCulture)">@Model.Product.Price.ToString("C2", usCulture)</strong>
+                    @if (isSale)
+                    {
+                        <span data-price-usd="@Model.Product.CompareAtPrice!.Value.ToString(invariantCulture)">@Model.Product.CompareAtPrice!.Value.ToString("C2", usCulture)</span>
+                    }
+                </div>
+
+                <a class="whatsapp-button" href="@whatsappUrl" target="_blank" rel="noopener noreferrer">Click to WhatsApp</a>
+                @if (!string.IsNullOrWhiteSpace(Model.Product.ExternalLink))
+                {
+                    <a class="button button--ghost button--full" href="@Model.Product.ExternalLink" target="_blank" rel="noopener noreferrer">View More</a>
+                }
+
+                <form asp-controller="Cart" asp-action="Add" asp-route-id="@Model.Product.Id" method="post" class="purchase-panel__form" data-cart-add-form>
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="returnUrl" value="/Cart" />
+                    <label class="purchase-panel__quantity" for="quantity">
+                        <span>Quantity</span>
+                        <input id="quantity" name="quantity" type="number" min="1" max="@(Math.Max(Model.Product.StockQuantity, 1))" value="1" @(Model.Product.StockQuantity > 0 ? null : "disabled") />
+                    </label>
+                    @if (Model.Product.StockQuantity > 0)
+                    {
+                        <div class="purchase-panel__actions">
+                            <button class="cart-btn" type="submit" data-cart-add-button>Add to Cart</button>
+                            <button class="buy-btn" type="submit" formaction="/Cart/BuyNow/@Model.Product.Id">Buy Now</button>
+                        </div>
+                    }
+                    else
+                    {
+                        <button class="button button--ghost button--full" type="button" disabled>Currently Out of Stock</button>
+                    }
+                </form>
+
+                <div class="purchase-panel__facts">
+                    <div>
+                        <span>Stock</span>
+                        <strong>@(Model.Product.StockQuantity > 0 ? $"{Model.Product.StockQuantity} Units" : "Out of stock")</strong>
+                    </div>
+                    <div>
+                        <span>Lead Time</span>
+                        <strong>@Model.LeadTimeDays days</strong>
+                    </div>
+                    <div>
+                        <span>Material</span>
+                        <strong>@Model.Product.Material</strong>
+                    </div>
+                    <div>
+                        <span>Category</span>
+                        <strong>@Model.Product.CategoryName</strong>
+                    </div>
+                </div>
+
+                <p class="purchase-panel__note">@Model.Packaging</p>
+            </div>
+
+            @if (Model.CanSubmitReview)
+            {
+                <div class="form-card stack">
+                    <h2>Submit Review</h2>
+                    <form method="post" action="/Products/@Model.Product.Slug/Reviews" class="stack">
+                        <input asp-for="ReviewForm.ProductId" type="hidden" />
+                        <div class="field">
+                            <label asp-for="ReviewForm.Rating"></label>
+                            <select asp-for="ReviewForm.Rating">
+                                <option value="5">5</option>
+                                <option value="4">4</option>
+                                <option value="3">3</option>
+                                <option value="2">2</option>
+                                <option value="1">1</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label asp-for="ReviewForm.Title"></label>
+                            <input asp-for="ReviewForm.Title" />
+                        </div>
+                        <div class="field">
+                            <label asp-for="ReviewForm.Comment"></label>
+                            <textarea asp-for="ReviewForm.Comment"></textarea>
+                        </div>
+                        <button class="button button--primary button--full" type="submit">Submit Review</button>
+                    </form>
+                </div>
+            }
+            else
+            {
+                <div class="card">
+                    <h3>Review Access</h3>
+                    <p class="muted">Sign in with a customer account to submit a review for this product.</p>
+                    <a class="button button--ghost button--full" href="/Account/Login?returnUrl=%2FProducts%2F@Model.Product.Slug">Login</a>
+                </div>
+            }
+        </aside>
+    </div>
+</section>
+
+<section class="shell section-block">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Related Products</p>
+            <h2>Continue browsing this specialty.</h2>
+        </div>
+    </div>
+
+    @* === PRODUCT_CARD_START === *@
+    <div class="product-grid">
+        @foreach (var product in Model.RelatedProducts)
+        {
+            <article class="card card--image">
+                @* === PRODUCT_IMAGE === *@
+                <div class="card__image">
+                    <a class="product-card-link" href="/Products/@product.Slug" aria-label="Open @product.Name details" data-product-details-link>
+                        @{
+                            var relatedRaw = string.Join('|', new[] { product.ImageUrl, product.VideoUrl }
+                                .Where(item => !string.IsNullOrWhiteSpace(item)));
+                            var relatedParts = relatedRaw.Split('|', StringSplitOptions.RemoveEmptyEntries);
+                            string? relatedImagePart = null;
+                            foreach (var p in relatedParts)
+                            {
+                                var lp = p.Trim();
+                                if (!lp.EndsWith(".mp4", StringComparison.OrdinalIgnoreCase) &&
+                                    !lp.EndsWith(".webm", StringComparison.OrdinalIgnoreCase) &&
+                                    !lp.EndsWith(".ogg", StringComparison.OrdinalIgnoreCase) &&
+                                    !lp.EndsWith(".m4v", StringComparison.OrdinalIgnoreCase) &&
+                                    !lp.EndsWith(".mov", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    relatedImagePart = lp;
+                                }
+                            }
+
+                            if (!string.IsNullOrWhiteSpace(relatedImagePart))
+                            {
+                                <img src="@ResolveImageUrl(relatedImagePart)" alt="@product.Name" />
+                            }
+                        }
+                    </a>
+                </div>
+                <div class="card__body stack">
+                @* === PRODUCT_CATEGORY === *@
+                <span class="chip chip--primary">@product.CategoryName</span>
+                @* === PRODUCT_NAME === *@
+                <h3>
+                    <a href="/Products/@product.Slug" data-product-details-link>@ShortProductTitle(product.Name)</a>
+                </h3>
+                <div class="visually-hidden" aria-hidden="true">
+                    <span>@product.Name</span>
+                    <span>@product.Summary</span>
+                </div>
+                <div class="price-inline">
+                    @* === PRODUCT_PRICE === *@
+                    <span class="product-price" data-price-usd="@product.Price.ToString(invariantCulture)">@product.Price.ToString("C2", usCulture)</span>
+                </div>
+                <div class="card-actions">
+                    @if (product.StockQuantity > 0)
+                    {
+                        <form asp-controller="Cart" asp-action="Add" asp-route-id="@product.Id" method="post" data-cart-add-form>
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="returnUrl" value="/Cart" />
+                            <button class="btn cart-btn" type="submit" data-cart-add-button>Add to Cart</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <button class="btn cart-btn" type="button" disabled>Add to Cart</button>
+                    }
+                </div>
+                </div>
+            </article>
+        }
+    </div>
+    @* === PRODUCT_CARD_END === *@
+</section>
+
+@functions {
+    private static readonly HashSet<string> ProductCardTitleIgnoredWords = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "with", "and", "for", "of", "in", "the",
+        "orthopedic", "surgical", "surgery", "dental", "veterinary", "medical",
+        "stainless", "steel", "premium", "professional", "reusable"
+    };
+
+    private static string ShortProductTitle(string? productName)
+    {
+        if (string.IsNullOrWhiteSpace(productName))
+        {
+            return "Product";
+        }
+
+        var words = new List<string>();
+        var matches = System.Text.RegularExpressions.Regex.Matches(productName, @"[\p{L}\p{N}]+(?:[-/][\p{L}\p{N}]+)*");
+        foreach (System.Text.RegularExpressions.Match match in matches)
+        {
+            var word = match.Value.Trim();
+            if (!string.IsNullOrWhiteSpace(word) && !ProductCardTitleIgnoredWords.Contains(word))
+            {
+                words.Add(word);
+            }
+        }
+
+        if (words.Count == 0)
+        {
+            words.AddRange(productName.Split(' ', StringSplitOptions.RemoveEmptyEntries));
+        }
+
+        return string.Join(' ', words.Take(3));
+    }
+}
+

@@ -1,0 +1,12 @@
+@model IReadOnlyList<AdminMetricCardViewModel>
+
+<div class="kpi-grid">
+    @foreach (var metric in Model)
+    {
+        <article class="metric-card">
+            <span class="metric-card__label">@metric.Label</span>
+            <span class="metric-card__value">@metric.Value</span>
+            <p class="metric-card__detail">@metric.Detail</p>
+        </article>
+    }
+</div>

@@ -1,0 +1,9 @@
+@{
+    Layout = "_PublicLayout";
+}
+
+@RenderBody()
+
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}

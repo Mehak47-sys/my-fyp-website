@@ -1,0 +1,56 @@
+@model AdminAnalyticsViewModel
+@{
+    ViewData["Title"] = "Profit / Loss";
+}
+
+@await Html.PartialAsync("_AdminMetrics", Model.Metrics)
+
+<section class="editor-layout">
+    <div class="table-card">
+        <h2>Category Breakdown</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Products</th>
+                    <th>Revenue Share</th>
+                    <th>Low Stock</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.CategoryBreakdown)
+                {
+                    <tr>
+                        <td>@row.CategoryName</td>
+                        <td>@row.ProductCount</td>
+                        <td>@row.RevenueShare%</td>
+                        <td>@row.LowStockProducts</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="table-card">
+        <h2>Top Orders</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Order</th>
+                    <th>Customer</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model.TopOrders.Take(8))
+                {
+                    <tr>
+                        <td>@order.OrderNumber</td>
+                        <td>@order.CustomerName</td>
+                        <td>@order.Total.ToString("C0")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

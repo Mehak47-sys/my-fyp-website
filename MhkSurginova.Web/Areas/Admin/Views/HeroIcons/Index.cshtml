@@ -1,0 +1,103 @@
+@model HeroAppIconsViewModel
+@{
+    ViewData["Title"] = "Hero Icons";
+}
+
+<section class="editor-layout hero-icons-admin-layout">
+    <div class="table-card">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Icon</th>
+                    <th>Name</th>
+                    <th>Link</th>
+                    <th>Order</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var icon in Model.Icons)
+                {
+                    var iconUrl = ResolveImageUrl(icon.IconUrl);
+                    <tr>
+                        <td>
+                            <span class="admin-social-icon-preview" style="--admin-social-icon: url('@iconUrl'); --admin-social-color: @icon.AccentColor;" aria-hidden="true"></span>
+                        </td>
+                        <td>@icon.Name</td>
+                        <td>
+                            <a href="@icon.LinkUrl" target="_blank" rel="noopener">@icon.PlatformKey</a>
+                        </td>
+                        <td>@icon.DisplayOrder</td>
+                        <td>@(icon.IsActive ? "Active" : "Hidden")</td>
+                        <td>
+                            <div class="inline-actions">
+                                <a class="button button--ghost button--compact" href="/admin/hero-icons?editId=@icon.Id">Edit</a>
+                                <form method="post" action="/admin/hero-icons/delete/@icon.Id">
+                                    <button class="button button--danger button--compact" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="form-card">
+        <form method="post" class="stack" enctype="multipart/form-data">
+            <input asp-for="Editor.Id" type="hidden" />
+            <input asp-for="Editor.IconUrl" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="muted"></div>
+
+            <div class="field-grid">
+                <div class="field">
+                    <label asp-for="Editor.Name"></label>
+                    <input asp-for="Editor.Name" />
+                    <span asp-validation-for="Editor.Name" class="muted"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Editor.PlatformKey"></label>
+                    <input asp-for="Editor.PlatformKey" />
+                    <span asp-validation-for="Editor.PlatformKey" class="muted"></span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label asp-for="Editor.LinkUrl"></label>
+                <input asp-for="Editor.LinkUrl" />
+                <span asp-validation-for="Editor.LinkUrl" class="muted"></span>
+            </div>
+
+            <div class="field-grid">
+                <div class="field">
+                    <label asp-for="Editor.AccentColor"></label>
+                    <input asp-for="Editor.AccentColor" type="color" />
+                    <span asp-validation-for="Editor.AccentColor" class="muted"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Editor.DisplayOrder"></label>
+                    <input asp-for="Editor.DisplayOrder" />
+                    <span asp-validation-for="Editor.DisplayOrder" class="muted"></span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Current Icon</label>
+                <span class="admin-social-icon-preview admin-social-icon-preview--large"
+                      style="--admin-social-icon: url('@ResolveImageUrl(Model.Editor.IconUrl)'); --admin-social-color: @Model.Editor.AccentColor;"
+                      aria-hidden="true"></span>
+                <label asp-for="Editor.IconFile">Upload Icon</label>
+                <input asp-for="Editor.IconFile" type="file" accept=".svg,image/*" />
+                <span asp-validation-for="Editor.IconFile" class="muted"></span>
+            </div>
+
+            <label>
+                <input asp-for="Editor.IsActive" />
+                Show on home hero
+            </label>
+
+            <button class="button button--primary" type="submit">Save Hero Icon</button>
+        </form>
+    </div>
+</section>

@@ -1,0 +1,47 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Profile";
+}
+
+@await Html.PartialAsync("_AdminMetrics", Model.Metrics)
+
+<section class="section-block form-card">
+    <form method="post" class="stack">
+        <input asp-for="Input.Id" type="hidden" />
+        <div class="field-grid">
+            <div class="field">
+                <label asp-for="Input.FullName"></label>
+                <input asp-for="Input.FullName" />
+            </div>
+            <div class="field">
+                <label asp-for="Input.Title"></label>
+                <input asp-for="Input.Title" />
+            </div>
+        </div>
+        <div class="field-grid">
+            <div class="field">
+                <label asp-for="Input.Email"></label>
+                <input asp-for="Input.Email" />
+            </div>
+            <div class="field">
+                <label asp-for="Input.Phone"></label>
+                <input asp-for="Input.Phone" />
+            </div>
+        </div>
+        <div class="field-grid">
+            <div class="field">
+                <label asp-for="Input.Location"></label>
+                <input asp-for="Input.Location" />
+            </div>
+            <div class="field">
+                <label asp-for="Input.PreferredRegion"></label>
+                <input asp-for="Input.PreferredRegion" />
+            </div>
+        </div>
+        <div class="field">
+            <label asp-for="Input.Bio"></label>
+            <textarea asp-for="Input.Bio"></textarea>
+        </div>
+        <button class="button button--primary" type="submit">Save Profile</button>
+    </form>
+</section>

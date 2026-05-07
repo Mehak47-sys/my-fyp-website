@@ -1,0 +1,32 @@
+@model InventoryViewModel
+@{
+    ViewData["Title"] = "Stock Manage";
+}
+
+@await Html.PartialAsync("_AdminMetrics", Model.Metrics)
+
+<section class="section-block table-card">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>SKU</th>
+                <th>Stock</th>
+                <th>Lead Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model.Rows)
+            {
+                <tr>
+                    <td>@row.ProductName</td>
+                    <td>@row.CategoryName</td>
+                    <td>@row.Sku</td>
+                    <td>@row.StockQuantity</td>
+                    <td>@row.LeadTimeDays day(s)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>

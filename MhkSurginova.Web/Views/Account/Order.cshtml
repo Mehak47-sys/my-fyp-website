@@ -1,0 +1,57 @@
+@model TrackedOrderViewModel
+@{
+    ViewData["Title"] = "Order Details";
+    var invariantCulture = System.Globalization.CultureInfo.InvariantCulture;
+}
+
+<section class="shell section-block">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Order Details</p>
+            <h1 class="section-title">@Model.OrderNumber</h1>
+        </div>
+        <a class="button button--ghost button--compact" href="/Order/Tracking?trackingNumber=@Model.TrackingNumber">Track Order</a>
+    </div>
+</section>
+
+<section class="shell section-block">
+    <div class="split-layout">
+        <div class="table-card">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Quantity</th>
+                        <th>Unit Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>@item.Quantity</td>
+                            <td data-price-usd="@item.UnitPrice.ToString(invariantCulture)">@item.UnitPrice.ToString("C0")</td>
+                            <td data-price-usd="@item.LineTotal.ToString(invariantCulture)">@item.LineTotal.ToString("C0")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <aside class="timeline-card">
+            <h2>Status Timeline</h2>
+            <ul class="timeline">
+                @foreach (var timeline in Model.Timeline)
+                {
+                    <li>
+                        <strong>@timeline.Title</strong>
+                        <p>@timeline.Description</p>
+                        <span class="muted">@timeline.Timestamp.ToLocalTime().ToString("dd MMM yyyy hh:mm tt")</span>
+                    </li>
+                }
+            </ul>
+        </aside>
+    </div>
+</section>

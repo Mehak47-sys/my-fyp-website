@@ -1,0 +1,80 @@
+@model AdminProductsViewModel
+@{
+    ViewData["Title"] = "Products";
+    var usCulture = new System.Globalization.CultureInfo("en-US");
+}
+
+<div class="toolbar">
+    <p class="muted">Manage dynamic storefront products consolidated from the original static product pages.</p>
+    <a class="button button--primary button--compact" href="/admin/products/edit">Add Product</a>
+</div>
+
+<section class="table-card admin-products-table-card">
+    <table class="data-table admin-products-table">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>SKU</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model.Products)
+            {
+                <tr>
+                    <td>
+                        <div class="admin-table-image">
+                            @{ 
+                                var raw = product.ImageUrl ?? string.Empty;
+                                var parts = raw.Split('|', StringSplitOptions.RemoveEmptyEntries);
+                                string? imagePart = null;
+                                string? videoPart = null;
+                                foreach (var p in parts)
+                                {
+                                    var lp = p.Trim();
+                                    if (lp.EndsWith(".mp4", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".webm", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".ogg", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".m4v", StringComparison.OrdinalIgnoreCase) || lp.EndsWith(".mov", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        videoPart = lp;
+                                    }
+                                    else
+                                    {
+                                        imagePart = lp;
+                                    }
+                                }
+
+                                if (!string.IsNullOrWhiteSpace(imagePart))
+                                {
+                                    <img src="@ResolveImageUrl(imagePart)" alt="@product.Name" />
+                                }
+                                else if (!string.IsNullOrWhiteSpace(videoPart))
+                                {
+                                    <video src="@ResolveImageUrl(videoPart)" muted playsinline loop style="max-width:100px;max-height:60px;object-fit:cover;"></video>
+                                }
+                            }
+                        </div>
+                    </td>
+                    <td>
+                        <strong>@product.Name</strong>
+                        <div class="muted">@product.Badge</div>
+                    </td>
+                    <td>@product.CategoryName</td>
+                    <td>@product.Sku</td>
+                    <td>@product.Price.ToString("C2", usCulture)</td>
+                    <td>@product.StockQuantity</td>
+                    <td>
+                        <div class="inline-actions">
+                            <a class="button button--ghost button--compact" href="/admin/products/edit/@product.Id">Edit</a>
+                            <form method="post" action="/admin/products/delete/@product.Id">
+                                <button class="button button--danger button--compact" type="submit">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>

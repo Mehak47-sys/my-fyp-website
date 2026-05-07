@@ -1,0 +1,51 @@
+@model PaymentSettingsViewModel
+@{
+    ViewData["Title"] = "Payment Settings";
+}
+
+<section class="section-block form-card">
+    <form method="post" class="stack">
+        <input asp-for="Input.Id" type="hidden" />
+        <div class="field">
+            <label asp-for="Input.PaymentInstructionTitle"></label>
+            <input asp-for="Input.PaymentInstructionTitle" />
+        </div>
+        <div class="field">
+            <label asp-for="Input.PaymentInstructionText"></label>
+            <textarea asp-for="Input.PaymentInstructionText"></textarea>
+        </div>
+        <div class="field-grid">
+            <div class="field">
+                <label asp-for="Input.BankName"></label>
+                <input asp-for="Input.BankName" />
+            </div>
+            <div class="field">
+                <label asp-for="Input.AccountTitle"></label>
+                <input asp-for="Input.AccountTitle" />
+            </div>
+        </div>
+        <div class="field-grid">
+            <div class="field">
+                <label asp-for="Input.AccountNumber"></label>
+                <input asp-for="Input.AccountNumber" />
+            </div>
+            <div class="field">
+                <label asp-for="Input.SupportPhone"></label>
+                <input asp-for="Input.SupportPhone" />
+            </div>
+        </div>
+        <div class="field">
+            <label asp-for="Input.SupportEmail"></label>
+            <input asp-for="Input.SupportEmail" />
+        </div>
+        <div class="field">
+            <label asp-for="Input.TransferNote"></label>
+            <textarea asp-for="Input.TransferNote"></textarea>
+        </div>
+        <div class="field">
+            <label asp-for="Input.OrderConfirmationNote"></label>
+            <textarea asp-for="Input.OrderConfirmationNote"></textarea>
+        </div>
+        <button class="button button--primary" type="submit">Save Payment Settings</button>
+    </form>
+</section>

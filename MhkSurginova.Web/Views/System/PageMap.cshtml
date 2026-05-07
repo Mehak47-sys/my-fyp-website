@@ -1,0 +1,47 @@
+@model PageMapViewModel
+@{
+    Layout = "/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Page Map";
+}
+
+<section class="shell section-block">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Internal QA</p>
+            <h1 class="section-title">Connected page registry</h1>
+        </div>
+    </div>
+    <p class="section-copy">This internal page lists live storefront, admin, and system routes so QA can verify link coverage without relying on the public navigation.</p>
+</section>
+
+<section class="shell section-block">
+    <div class="stack">
+        @foreach (var mapSection in Model.Sections)
+        {
+            <div class="table-card">
+                <h2>@mapSection.Title</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Page</th>
+                            <th>Path</th>
+                            <th>Area</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var entry in mapSection.Entries)
+                        {
+                            <tr>
+                                <td>@entry.Label</td>
+                                <td><a href="@entry.Path">@entry.Path</a></td>
+                                <td>@entry.Area</td>
+                                <td>@entry.Notes</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</section>

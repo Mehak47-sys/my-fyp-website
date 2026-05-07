@@ -1,0 +1,80 @@
+@inject MhkSurginova.Web.Services.INavigationService NavigationService
+@{
+    var currentPath = Context.Request.Path.Value ?? "/admin";
+    var adminNavigation = NavigationService.GetAdminNavigation(currentPath);
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MHK Surginova Admin</title>
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem("mhk-surginova-theme") === "dark") {
+                    document.documentElement.classList.add("dark-mode");
+                    document.documentElement.dataset.theme = "dark";
+                }
+            } catch (error) {
+            }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;500;700" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="site-body admin-body">
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <a class="brand admin-brand" href="/admin">
+                <img class="brand__logo brand__logo--light" src="~/images/logo.png" asp-append-version="true" alt="MHK Surginova logo" />
+                <img class="brand__logo brand__logo--dark" src="~/images/logo-dark.png" asp-append-version="true" alt="MHK Surginova logo" />
+
+                <span>
+                    <span class="brand__title">Surginova Admin</span>
+                    <span class="brand__subtitle">Clinical Operations</span>
+                </span>
+            </a>
+
+            <nav class="admin-nav" aria-label="Admin Navigation">
+                @foreach (var link in adminNavigation)
+                {
+                    <a class="admin-nav__link @(link.IsActive ? "is-active" : null)" href="@link.Path">@link.Label</a>
+                }
+            </nav>
+
+            <div class="admin-sidebar__footer stack">
+                <a class="button button--ghost button--full" href="/">Back to Storefront</a>
+                <form method="post" action="/admin/logout">
+                    <button class="button button--primary button--full" type="submit">Logout</button>
+                </form>
+            </div>
+        </aside>
+
+        <div class="admin-content">
+            <header class="admin-topbar">
+                <div>
+                    <p class="eyebrow">Protected Admin Area</p>
+                    <h1 class="admin-topbar__title">@ViewData["Title"]</h1>
+                </div>
+                <div class="admin-topbar__actions">
+                    @await Html.PartialAsync("_ThemeToggle")
+                    <a class="button button--ghost button--compact" href="/admin/hero-icons">Hero Icons</a>
+                    <a class="button button--ghost button--compact" href="/system/page-map">Page Map</a>
+                    <a class="button button--ghost button--compact" href="/system/validation">Validation</a>
+                    <a class="button button--primary button--compact" href="/admin/products/edit">New Product</a>
+                </div>
+            </header>
+
+            @await Html.PartialAsync("_FlashMessage")
+            @RenderBody()
+        </div>
+    </div>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

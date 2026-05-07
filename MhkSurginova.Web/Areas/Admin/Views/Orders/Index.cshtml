@@ -1,0 +1,37 @@
+@model OrdersViewModel
+@{
+    ViewData["Title"] = "Orders";
+}
+
+@await Html.PartialAsync("_AdminMetrics", Model.Metrics)
+
+<section class="section-block table-card">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Status</th>
+                <th>Total</th>
+                <th>Placed</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model.Orders)
+            {
+                <tr>
+                    <td>
+                        <strong>@order.OrderNumber</strong>
+                        <div class="muted">@order.TrackingNumber</div>
+                    </td>
+                    <td>@order.CustomerName</td>
+                    <td>@order.Status</td>
+                    <td>@order.Total.ToString("C0")</td>
+                    <td>@order.PlacedAtUtc.ToLocalTime().ToString("dd MMM yyyy")</td>
+                    <td><a class="button button--ghost button--compact" href="/admin/orders/@order.Id">Details</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>

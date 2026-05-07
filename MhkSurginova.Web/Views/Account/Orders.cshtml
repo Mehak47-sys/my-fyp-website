@@ -1,0 +1,50 @@
+@model CustomerOrdersViewModel
+@{
+    ViewData["Title"] = "My Orders";
+    var invariantCulture = System.Globalization.CultureInfo.InvariantCulture;
+}
+
+<section class="shell section-block">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">My Orders</p>
+            <h1 class="section-title">Track every placed order from one page.</h1>
+        </div>
+    </div>
+</section>
+
+<section class="shell section-block">
+    <div class="table-card">
+        @if (Model.Orders.Count == 0)
+        {
+            <div class="empty-state">No orders found.</div>
+        }
+        else
+        {
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model.Orders)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@order.OrderNumber</strong>
+                                <div class="muted">@order.TrackingNumber</div>
+                            </td>
+                            <td>@order.Status</td>
+                            <td data-price-usd="@order.Summary.Total.ToString(invariantCulture)">@order.Summary.Total.ToString("C0")</td>
+                            <td><a class="button button--ghost button--compact" href="/Account/Orders/@order.Id">Open</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</section>

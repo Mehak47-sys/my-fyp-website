@@ -1,0 +1,96 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+@await Html.PartialAsync("_AdminMetrics", Model.Metrics)
+
+<section class="section-block">
+    <div class="table-card admin-hero-icons-callout">
+        <div>
+            <p class="eyebrow">Home Hero</p>
+            <h2>Manage Social Icons</h2>
+            <p class="muted">Control WhatsApp, Facebook, Instagram, TikTok, and X icons shown above the home hero image.</p>
+        </div>
+        <a class="button button--primary" href="/admin/hero-icons">Open Hero Icons</a>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="dashboard-grid">
+        <div class="table-card">
+            <h2>Recent Orders</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Customer</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model.RecentOrders)
+                    {
+                        <tr>
+                            <td>@order.OrderNumber</td>
+                            <td>@order.CustomerName</td>
+                            <td>@order.Status</td>
+                            <td>@order.Total.ToString("C0")</td>
+                            <td><a class="button button--ghost button--compact" href="/admin/orders/@order.Id">Open</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="stack">
+            <div class="table-card">
+                <h2>Category Mix</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Products</th>
+                            <th>Revenue Share</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in Model.CategoryBreakdown)
+                        {
+                            <tr>
+                                <td>@row.CategoryName</td>
+                                <td>@row.ProductCount</td>
+                                <td>@row.RevenueShare%</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-card">
+                <h2>Low Stock</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>SKU</th>
+                            <th>Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in Model.LowStockProducts)
+                        {
+                            <tr>
+                                <td>@row.ProductName</td>
+                                <td>@row.Sku</td>
+                                <td>@row.StockQuantity</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
