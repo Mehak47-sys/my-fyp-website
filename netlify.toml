@@ -1,0 +1,9 @@
+[build]
+  command = ""
+  publish = "netlify-proxy"
+
+[[redirects]]
+  from = "/*"
+  to = "http://mkalone.runasp.net/:splat"
+  status = 200
+  force = true
