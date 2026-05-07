@@ -24,6 +24,10 @@ obj/
 *.db-shm
 *.db-wal
 
+# Local production secrets
+**/appsettings.Production.json
+**/appsettings.Local.json
+
 # Test results and coverage
 TestResults/
 coverage/
