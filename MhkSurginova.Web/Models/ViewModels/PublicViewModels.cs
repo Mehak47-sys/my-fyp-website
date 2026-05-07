@@ -125,6 +125,8 @@ public sealed class TrackedOrderViewModel
 
     public string Organization { get; init; } = string.Empty;
 
+    public string TaxId { get; init; } = string.Empty;
+
     public string Status { get; init; } = string.Empty;
 
     public string ShipmentStatus { get; init; } = string.Empty;
@@ -235,6 +237,11 @@ public sealed class CheckoutInputModel
     [MaxLength(40)]
     [Required]
     public string Phone { get; set; } = "+1 (213) 555-0170";
+
+    [Display(Name = "Tax ID")]
+    [MaxLength(80)]
+    [Required(ErrorMessage = "Tax ID is required.")]
+    public string TaxId { get; set; } = string.Empty;
 
     [MaxLength(200)]
     [Required]

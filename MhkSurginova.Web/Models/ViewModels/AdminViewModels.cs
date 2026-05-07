@@ -38,6 +38,7 @@ public sealed record AdminOrderRowViewModel(
     string TrackingNumber,
     string CustomerName,
     string Organization,
+    string TaxId,
     string Status,
     decimal Total,
     DateTimeOffset PlacedAtUtc,

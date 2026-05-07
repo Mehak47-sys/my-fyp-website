@@ -68,6 +68,11 @@
                     </div>
                 </div>
                 <div class="field">
+                    <label asp-for="Checkout.TaxId"></label>
+                    <input asp-for="Checkout.TaxId" required />
+                    <span asp-validation-for="Checkout.TaxId" class="muted"></span>
+                </div>
+                <div class="field">
                     <label asp-for="Checkout.AddressLine1"></label>
                     <input asp-for="Checkout.AddressLine1" />
                 </div>

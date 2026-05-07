@@ -57,6 +57,10 @@
             <aside class="timeline-card">
                 <h2>@Model.Order.OrderNumber</h2>
                 <p class="muted">@Model.Order.Status &bull; @Model.Order.ShipmentStatus</p>
+                <ul class="detail-list">
+                    <li><strong>Tax ID</strong><span class="muted">@Model.Order.TaxId</span></li>
+                    <li><strong>Organization</strong><span class="muted">@Model.Order.Organization</span></li>
+                </ul>
                 <ul class="timeline">
                     @foreach (var timeline in Model.Order.Timeline)
                     {

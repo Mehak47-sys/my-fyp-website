@@ -111,6 +111,7 @@ using (var scope = app.Services.CreateScope())
     {
         await dbContext.Database.EnsureCreatedAsync();
         await EnsureSqliteProductOptionalColumnsAsync(dbContext);
+        await EnsureSqliteOrderOptionalColumnsAsync(dbContext);
         await EnsureSqliteHeroAppIconsTableAsync(dbContext);
     }
 
@@ -171,8 +172,13 @@ await app.RunAsync();
 
 static async Task EnsureSqliteProductOptionalColumnsAsync(AppDbContext dbContext)
 {
-    await AddNullableSqliteColumnAsync(dbContext, "VideoUrl");
-    await AddNullableSqliteColumnAsync(dbContext, "ExternalLink");
+    await AddNullableSqliteColumnAsync(dbContext, "Products", "VideoUrl");
+    await AddNullableSqliteColumnAsync(dbContext, "Products", "ExternalLink");
+}
+
+static async Task EnsureSqliteOrderOptionalColumnsAsync(AppDbContext dbContext)
+{
+    await AddNullableSqliteColumnAsync(dbContext, "Orders", "TaxId", "TEXT NOT NULL DEFAULT ''");
 }
 
 static async Task EnsureSqliteHeroAppIconsTableAsync(AppDbContext dbContext)
@@ -204,23 +210,23 @@ static async Task EnsureSqliteHeroAppIconsTableAsync(AppDbContext dbContext)
         """);
 }
 
-static async Task AddNullableSqliteColumnAsync(AppDbContext dbContext, string columnName)
+static async Task AddNullableSqliteColumnAsync(
+    AppDbContext dbContext,
+    string tableName,
+    string columnName,
+    string columnDefinition = "TEXT NULL")
 {
-    if (await SqliteColumnExistsAsync(dbContext, "Products", columnName))
+    if (await SqliteColumnExistsAsync(dbContext, tableName, columnName))
     {
         return;
     }
 
     try
     {
-        if (string.Equals(columnName, "VideoUrl", StringComparison.Ordinal))
-        {
-            await dbContext.Database.ExecuteSqlRawAsync("""ALTER TABLE "Products" ADD COLUMN "VideoUrl" TEXT NULL;""");
-        }
-        else if (string.Equals(columnName, "ExternalLink", StringComparison.Ordinal))
-        {
-            await dbContext.Database.ExecuteSqlRawAsync("""ALTER TABLE "Products" ADD COLUMN "ExternalLink" TEXT NULL;""");
-        }
+        var escapedTableName = tableName.Replace("\"", "\"\"");
+        var escapedColumnName = columnName.Replace("\"", "\"\"");
+        var sql = $"""ALTER TABLE "{escapedTableName}" ADD COLUMN "{escapedColumnName}" {columnDefinition};""";
+        await dbContext.Database.ExecuteSqlRawAsync(sql);
     }
     catch (SqliteException exception) when (
         exception.SqliteErrorCode == 1 &&

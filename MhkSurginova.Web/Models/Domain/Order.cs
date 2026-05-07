@@ -39,6 +39,10 @@ public sealed class Order
     [Required]
     public string Phone { get; set; } = string.Empty;
 
+    [MaxLength(80)]
+    [Required]
+    public string TaxId { get; set; } = string.Empty;
+
     [MaxLength(200)]
     [Required]
     public string AddressLine1 { get; set; } = string.Empty;

@@ -304,6 +304,7 @@ public sealed class SiteFlowTests
             ["Checkout.Organization"] = "QA Surgical Center",
             ["Checkout.Department"] = "Clinical Buying",
             ["Checkout.Phone"] = "+92 300 5550000",
+            ["Checkout.TaxId"] = "PK-NTN-1234567",
             ["Checkout.AddressLine1"] = "100 Clinical Road",
             ["Checkout.City"] = "Karachi",
             ["Checkout.Region"] = "Sindh",

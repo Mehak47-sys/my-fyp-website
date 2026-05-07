@@ -8,6 +8,11 @@
         <div class="table-card">
             <h2>@Model.Order.OrderNumber</h2>
             <p class="muted">@Model.Order.CustomerName • @Model.Order.TrackingNumber</p>
+            <ul class="detail-list">
+                <li><strong>Tax ID</strong><span class="muted">@Model.Order.TaxId</span></li>
+                <li><strong>Organization</strong><span class="muted">@Model.Order.Organization</span></li>
+            </ul>
+            <hr />
             <table class="data-table">
                 <thead>
                     <tr>

@@ -1053,6 +1053,8 @@ quote-button,
     font-family: "Manrope", sans-serif;
     font-size: 2rem;
     font-weight: 800;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .metric-card__detail {
